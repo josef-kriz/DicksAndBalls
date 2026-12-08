@@ -176,6 +176,7 @@ export class GamePage implements ComponentCanDeactivate {
       cardsInDeck,
       broughtBackToGame,
       drewCards,
+      deckRefilled,
     } = message
 
     this.colorChangedTo = colorChangedTo
@@ -202,6 +203,7 @@ export class GamePage implements ComponentCanDeactivate {
     }
 
     await this.gamePromptsService.playDrawCardSound(drewCards)
+    if (deckRefilled) await this.gamePromptsService.playDeckRefilledSound()
     if (broughtBackToGame) {
       await this.gamePromptsService.handleBroughtBackToGame(broughtBackToGame === this.playerName)
     }

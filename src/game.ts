@@ -19,6 +19,7 @@ export class Game {
   private drawCount = 0 // keeps track of how many cards to draw when seven is played
   private skippingNextPlayer = false // keeps track whether the next player should skip a turn (if an ace is played)
   private changeColorTo?: Suit
+  private deckRefilled = false // whether the deck ran out and was refilled from played cards during the current move
 
   public getPlayersCount(): number {
     return this.players.length
@@ -33,7 +34,7 @@ export class Game {
     }
   }
 
-  public getGameUpdateMessage(message?: TextMessage[], broughtBackToGame?: string, drewCards = 0): GameUpdateMessage {
+  public getGameUpdateMessage(message?: TextMessage[], broughtBackToGame?: string, drewCards = 0, deckRefilled = false): GameUpdateMessage {
     if (!message) message = [{
       translationId: 'Messages.game_started',
     }, {
@@ -53,6 +54,7 @@ export class Game {
       skippingNextPlayer: this.skippingNextPlayer,
       broughtBackToGame,
       drewCards,
+      deckRefilled,
       shouldDraw: this.drawCount,
     }
   }
@@ -152,6 +154,7 @@ export class Game {
     const message: TextMessage[] = []
     let returnedPlayer: Player | undefined
     let drewCards = 0
+    this.deckRefilled = false
 
     this.isValidMove(action)
 
@@ -258,7 +261,7 @@ export class Game {
 
     const response: GameMessage = {
       gameState: this.getGameStateMessage(),
-      gameUpdate: this.getGameUpdateMessage(message, returnedPlayer && returnedPlayer.name, drewCards),
+      gameUpdate: this.getGameUpdateMessage(message, returnedPlayer && returnedPlayer.name, drewCards, this.deckRefilled),
       players: [{
         player: playerId,
         playerUpdate: this.getPlayerMessage(playerId),
@@ -321,6 +324,7 @@ export class Game {
     if (this.deck.length === 0) {
       if (this.playedCards.length === 1) throw new Error('Messages.game_error_out_of_cards')
       console.log('# The deck was refilled')
+      this.deckRefilled = true
       this.deck = [...(this.playedCards.slice(1))]
       this.playedCards = [this.playedCards[0]]
     }
