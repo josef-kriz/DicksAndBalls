@@ -19,7 +19,7 @@ import inactivityDetection from './helpers/inactivity-detection'
 import { MenuController, Platform } from '@ionic/angular'
 import { SettingsService } from '../settings/settings.service'
 import { ComponentCanDeactivate } from './helpers/leave-game.guard'
-import { forkJoin, Observable } from 'rxjs'
+import { forkJoin, lastValueFrom, Observable } from 'rxjs'
 import { ActivatedRoute } from '@angular/router'
 import { TableService } from '../services/table.service'
 import { MenuService } from '../services/menu.service'
@@ -30,10 +30,10 @@ import { OnTurnTitleService } from './helpers/on-turn-title.service'
 
 @Component({
   selector: 'app-game',
-  templateUrl: './game.page.html',
-  styleUrls: ['./game.page.scss'],
+  templateUrl: './game-page.component.html',
+  styleUrls: ['./game-page.component.scss'],
 })
-export class GamePage implements ComponentCanDeactivate {
+export class GamePageComponent implements ComponentCanDeactivate {
   tableId = 'main'
   playerName?: string
   participating = false
@@ -135,7 +135,7 @@ export class GamePage implements ComponentCanDeactivate {
   }
 
   private async handleErrorMessage(message: ErrorMessage): Promise<void> {
-    const translatedMessage = await this.translateService.get(message.message).toPromise()
+    const translatedMessage = await lastValueFrom(this.translateService.get(message.message))
     this.message = {
       error: true,
       text: translatedMessage,
@@ -149,10 +149,10 @@ export class GamePage implements ComponentCanDeactivate {
     this.participating = players.some(player => player.name === this.playerName)
 
     if (this.participating && !this.active) {
-      const [shuffleMessage, notEnoughPlayersMessage] = await forkJoin([
+      const [shuffleMessage, notEnoughPlayersMessage] = await lastValueFrom(forkJoin([
         this.translateService.get('Messages.shuffle_deck'),
         this.translateService.get('Messages.not_enough_players'),
-      ]).toPromise()
+      ]))
 
       this.message = {
         error: false,
@@ -225,7 +225,7 @@ export class GamePage implements ComponentCanDeactivate {
   private async translateTextMessage(message: TextMessage): Promise<string> {
     if (message.values) {
       // translate nested values
-      for (let [key, value] of Object.entries(message.values)) {
+      for (const [key, value] of Object.entries(message.values)) {
         if (typeof value !== 'string') message.values[key] = await this.translateTextMessage(value)
       }
     }

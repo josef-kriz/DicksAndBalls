@@ -6,20 +6,20 @@ import { share } from 'rxjs/operators'
 
 @Injectable()
 export class MainSocket {
-  subscribersCounter: Record<string, number> = {};
-  eventObservables$: Record<string, Observable<any>> = {};
-  ioSocket: Socket;
+  subscribersCounter: Record<string, number> = {}
+  eventObservables$: Record<string, Observable<unknown>> = {}
+  ioSocket: Socket
 
   constructor() {
     this.ioSocket = io(environment.serverUrl)
   }
 
-  on(eventName: string, callback: Function) {
-    this.ioSocket.on(eventName, callback);
+  on(eventName: string, callback: () => void) {
+    this.ioSocket.on(eventName, callback)
   }
 
-  emit(eventName: string, ...args: any[]) {
-    return this.ioSocket.emit(eventName, ...args);
+  emit(eventName: string, ...args: unknown[]) {
+    return this.ioSocket.emit(eventName, ...args)
   }
 
   // removeListener(eventName: string, callback?: Function) {
@@ -27,32 +27,32 @@ export class MainSocket {
   // }
 
   removeAllListeners(eventName?: string) {
-    return this.ioSocket.off(eventName);
+    return this.ioSocket.off(eventName)
   }
 
   fromEvent<T>(eventName: string): Observable<T> {
     if (!this.subscribersCounter[eventName]) {
-      this.subscribersCounter[eventName] = 0;
+      this.subscribersCounter[eventName] = 0
     }
-    this.subscribersCounter[eventName]++;
+    this.subscribersCounter[eventName]++
 
     if (!this.eventObservables$[eventName]) {
-      this.eventObservables$[eventName] = new Observable((observer: any) => {
+      this.eventObservables$[eventName] = new Observable<T>((observer) => {
         const listener = (data: T) => {
-          observer.next(data);
-        };
-        this.ioSocket.on(eventName, listener);
+          observer.next(data)
+        }
+        this.ioSocket.on(eventName, listener)
         return () => {
-          this.subscribersCounter[eventName]--;
+          this.subscribersCounter[eventName]--
           if (this.subscribersCounter[eventName] === 0) {
-            this.ioSocket.off(eventName, listener);
-            delete this.eventObservables$[eventName];
+            this.ioSocket.off(eventName, listener)
+            delete this.eventObservables$[eventName]
           }
-        };
+        }
       }).pipe(
         share()
-      );
+      )
     }
-    return this.eventObservables$[eventName];
+    return this.eventObservables$[eventName] as Observable<T>
   }
 }

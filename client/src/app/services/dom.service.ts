@@ -1,29 +1,29 @@
 import {
-  Injectable,
-  Injector,
-  ComponentFactoryResolver,
-  EmbeddedViewRef,
   ApplicationRef,
+  ComponentRef,
+  createComponent,
+  EmbeddedViewRef,
+  EnvironmentInjector,
+  Injectable,
+  Type,
 } from '@angular/core'
 
 @Injectable()
 export class DomService {
-
   constructor(
-    private componentFactoryResolver: ComponentFactoryResolver,
     private appRef: ApplicationRef,
-    private injector: Injector,
+    private environmentInjector: EnvironmentInjector,
   ) {
   }
 
-  appendComponentToBody(component: any, timeout = 5000) {
-    const componentRef = this.componentFactoryResolver
-      .resolveComponentFactory(component)
-      .create(this.injector)
+  appendComponentToBody<T>(component: Type<T>, timeout = 5000): ComponentRef<T> {
+    const componentRef = createComponent(component, {
+      environmentInjector: this.environmentInjector,
+    })
 
     this.appRef.attachView(componentRef.hostView)
 
-    const domElem = (componentRef.hostView as EmbeddedViewRef<any>)
+    const domElem = (componentRef.hostView as EmbeddedViewRef<unknown>)
       .rootNodes[0] as HTMLElement
 
     document.body.appendChild(domElem)
@@ -32,5 +32,7 @@ export class DomService {
       this.appRef.detachView(componentRef.hostView)
       componentRef.destroy()
     }, timeout)
+
+    return componentRef
   }
 }

@@ -17,7 +17,7 @@ export class GameService {
     return this.socket.fromEvent<void>('disconnect')
   }
 
-  sendMessage(message: ClientMessage, callback?: any): void {
+  sendMessage(message: ClientMessage, callback?: (result: string) => void): void {
     this.socket.emit('player_event', message, callback)
   }
 

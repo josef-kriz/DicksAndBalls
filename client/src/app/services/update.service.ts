@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core'
 import { SwUpdate } from '@angular/service-worker'
-import { forkJoin, Subject } from 'rxjs'
 import { AlertController } from '@ionic/angular'
 import { TranslateService } from '@ngx-translate/core'
+import { forkJoin, lastValueFrom, Subject } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -22,12 +22,14 @@ export class UpdateService {
   }
 
   async showUpdateAlert(): Promise<void> {
-    const [header, message, cancelText, submitText] = await forkJoin([
-      this.translateService.get('Main.new_version_available'),
-      this.translateService.get('Main.new_version_message'),
-      this.translateService.get('Main.new_version_cancel'),
-      this.translateService.get('Main.new_version_submit'),
-    ]).toPromise()
+    const [header, message, cancelText, submitText] = await lastValueFrom(
+      forkJoin([
+        this.translateService.get('Main.new_version_available'),
+        this.translateService.get('Main.new_version_message'),
+        this.translateService.get('Main.new_version_cancel'),
+        this.translateService.get('Main.new_version_submit'),
+      ])
+    )
 
     const alert = await this.alertController.create({
       header,

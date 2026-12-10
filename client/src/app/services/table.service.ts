@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { MainSocket } from '../sockets/main.socket'
-import { Observable, BehaviorSubject, forkJoin } from 'rxjs'
+import { Observable, BehaviorSubject, forkJoin, lastValueFrom } from 'rxjs'
 import { JoinTableMessage, TableInfo, TableUpdateMessage } from '../models/message'
 import { AddTableMessage } from '../../../../src/models/message'
 import { ChatService } from '../chat/chat.service'
@@ -99,13 +99,13 @@ export class TableService {
   }
 
   private async askForTableName(): Promise<string | undefined> {
-    const [header, message, placeholder, cancelText, createTableText] = await forkJoin([
+    const [header, message, placeholder, cancelText, createTableText] = await lastValueFrom(forkJoin([
       this.translateService.get('Main.table_name_header'),
       this.translateService.get('Main.table_name_message'),
       this.translateService.get('Main.table_name_placeholder'),
       this.translateService.get('cancel'),
       this.translateService.get('Main.table_name_submit'),
-    ]).toPromise()
+    ]))
 
     const alert = await this.alertController.create({
       header,
@@ -146,11 +146,11 @@ export class TableService {
   }
 
   async showErrorAlert(message?: string): Promise<void> {
-    const [header, defaultText, okText] = await forkJoin([
+    const [header, defaultText, okText] = await lastValueFrom(forkJoin([
       this.translateService.get('error'),
       this.translateService.get('Main.table_name_error'),
       this.translateService.get('ok'),
-    ]).toPromise()
+    ]))
 
     if (!message) message = defaultText
 

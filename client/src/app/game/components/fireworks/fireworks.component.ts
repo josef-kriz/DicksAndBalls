@@ -6,6 +6,4 @@ import { Component } from '@angular/core';
   styleUrls: ['./fireworks.component.scss'],
 })
 export class FireworksComponent {
-
-  constructor() { }
 }

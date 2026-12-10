@@ -1,8 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
 
 import { MenuController, ModalController, Platform } from '@ionic/angular'
-import { SplashScreen } from '@ionic-native/splash-screen/ngx'
-import { StatusBar } from '@ionic-native/status-bar/ngx'
 import { AboutComponent } from './about/about.component'
 import { RulesComponent } from './rules/rules.component'
 import { SettingsComponent } from './settings/settings.component'
@@ -26,8 +24,6 @@ export class AppComponent implements OnInit, OnDestroy {
   isMenuEnabled$ = this.menuService.menuEnabled$
   updateAvailable$ = this.updateService.updateAvailable$
 
-  private init: Promise<void>
-
   constructor(
     private menuController: MenuController,
     private menuService: MenuService,
@@ -35,21 +31,15 @@ export class AppComponent implements OnInit, OnDestroy {
     private platform: Platform,
     private router: Router,
     private settingsService: SettingsService,
-    private splashScreen: SplashScreen,
-    private statusBar: StatusBar,
     private tableService: TableService,
     private translateService: TranslateService,
     private updateService: UpdateService,
   ) {
-    this.init = this.initializeApp()
+    this.initializeApp().finally()
   }
 
   async initializeApp(): Promise<void> {
     await this.platform.ready()
-    if (this.platform.is('hybrid')) {
-      this.statusBar.styleDefault()
-      this.splashScreen.hide()
-    }
   }
 
   async ngOnInit(): Promise<void> {

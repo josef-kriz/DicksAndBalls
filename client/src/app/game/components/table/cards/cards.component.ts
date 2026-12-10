@@ -9,7 +9,7 @@ import { SelectSuitComponent } from '../select-suit/select-suit.component'
 import { SettingsService } from '../../../../settings/settings.service'
 import { focusOnAlertInput } from '../../../../util/helpers'
 import { TranslateService } from '@ngx-translate/core'
-import { forkJoin, of } from 'rxjs'
+import { forkJoin, lastValueFrom, of } from 'rxjs'
 import { animate, animateChild, query, stagger, style, transition, trigger } from '@angular/animations'
 
 interface CardWithBackground extends Card {
@@ -120,7 +120,7 @@ export class CardsComponent implements OnChanges {
         }
       })
     } catch (e) {
-      if (e.message !== 'cancelled') await this.showErrorAlert(e.message)
+      if (e instanceof Error && e.message !== 'cancelled') await this.showErrorAlert(e.message)
     }
   }
 
@@ -163,14 +163,14 @@ export class CardsComponent implements OnChanges {
   }
 
   private async askForName(): Promise<string> {
-    const [header, message, placeholder, cancelText, joinText, noNameGivenText] = await forkJoin([
+    const [header, message, placeholder, cancelText, joinText, noNameGivenText] = await lastValueFrom(forkJoin([
       this.translateService.get('Game.choose_name'),
       this.translateService.get('Game.choose_name_description'),
       this.translateService.get('Game.choose_name_placeholder'),
       this.translateService.get('cancel'),
       this.translateService.get('Game.join_game'),
       this.translateService.get('Game.no_name_given'),
-    ]).toPromise()
+    ]))
 
     const alert = await this.alertController.create({
       header,
@@ -214,12 +214,12 @@ export class CardsComponent implements OnChanges {
   }
 
   private async showErrorAlert(message?: string): Promise<void> {
-    const [rejectedText, header, text, translatedMessage] = await forkJoin([
+    const [rejectedText, header, text, translatedMessage] = await lastValueFrom(forkJoin([
       this.translateService.get('Game.rejected_user_name'),
       this.translateService.get('Game.invalid_name'),
       this.translateService.get('ok'),
       message ? this.translateService.get(message) : of(undefined),
-    ]).toPromise()
+    ]))
 
     const alert = await this.alertController.create({
       header,

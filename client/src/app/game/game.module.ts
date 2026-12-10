@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common'
 import { FormsModule } from '@angular/forms'
 import { IonicModule } from '@ionic/angular'
 import { GamePageRoutingModule } from './game-routing.module'
-import { GamePage } from './game.page'
+import { GamePageComponent } from './game-page.component'
 import { GameService } from './game.service'
 import { PlayersComponent } from './components/players/players.component'
 import { TableComponent } from './components/table/table.component'
@@ -16,7 +16,7 @@ import { TranslateModule } from '@ngx-translate/core'
 
 @NgModule({
   declarations: [
-    GamePage,
+    GamePageComponent,
     PlayersComponent,
     TableComponent,
     DeckCardComponent,

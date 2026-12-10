@@ -40,6 +40,6 @@ export class ChatService {
    * Explicitly notify that the chat context was changed (like a table was switched and old chat messages should be removed)
    */
   changeContext(): void {
-    this.contextChanged$.next()
+    this.contextChanged$.next(undefined)
   }
 }

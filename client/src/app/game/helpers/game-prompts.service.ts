@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core'
 import { SettingsService } from '../../settings/settings.service'
 import { AlertController } from '@ionic/angular'
 import { TranslateService } from '@ngx-translate/core'
-import { forkJoin } from 'rxjs'
+import { forkJoin, lastValueFrom } from 'rxjs'
 import { DomService } from '../../services/dom.service'
 import { FireworksComponent } from '../components/fireworks/fireworks.component'
 
@@ -16,11 +16,11 @@ export class GamePromptsService {
 
   async handleWin(): Promise<void> {
     if (await this.settingsService.getPopUps()) {
-      const [header, message, buttonText] = await forkJoin([
+      const [header, message, buttonText] = await lastValueFrom(forkJoin([
         this.translateService.get('Game.you_won_header'),
         this.translateService.get('Game.you_won_message'),
         this.translateService.get('Game.you_won_submit'),
-      ]).toPromise()
+      ]))
 
       const alert = await this.alertController.create({
         header,
@@ -42,11 +42,11 @@ export class GamePromptsService {
 
   async handleLoss(): Promise<void> {
     if (await this.settingsService.getPopUps()) {
-      const [header, message, buttonText] = await forkJoin([
+      const [header, message, buttonText] = await lastValueFrom(forkJoin([
         this.translateService.get('Game.you_lost_header'),
         this.translateService.get('Game.you_lost_message'),
         this.translateService.get('Game.you_lost_submit'),
-      ]).toPromise()
+      ]))
 
       const alert = await this.alertController.create({
         header,
@@ -62,18 +62,18 @@ export class GamePromptsService {
     }
   }
 
-  async handleBroughtBackToGame(me: boolean = false): Promise<void> {
+  async handleBroughtBackToGame(me = false): Promise<void> {
     if (await this.settingsService.getSounds()) {
       const audio = new Audio('assets/sounds/airHorn.mp3')
       await audio.play()
     }
 
     if (me && await this.settingsService.getPopUps()) {
-      const [header, message, buttonText] = await forkJoin([
+      const [header, message, buttonText] = await lastValueFrom(forkJoin([
         this.translateService.get('Game.brought_back_header'),
         this.translateService.get('Game.brought_back_message'),
         this.translateService.get('Game.brought_back_submit'),
-      ]).toPromise()
+      ]))
 
       const alert = await this.alertController.create({
         header,
