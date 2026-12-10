@@ -89,6 +89,7 @@ export interface GameUpdateMessage extends Message {
     skippingNextPlayer: boolean
     broughtBackToGame?: string
     drewCards: number
+    deckRefilled?: boolean
     shouldDraw: number
 }
 

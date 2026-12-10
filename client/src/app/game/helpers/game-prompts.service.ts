@@ -105,4 +105,11 @@ export class GamePromptsService {
     const audio = new Audio(audioFile)
     await audio.play()
   }
+
+  async playDeckRefilledSound(): Promise<void> {
+    if (!await this.settingsService.getSounds()) return
+
+    const audio = new Audio('assets/sounds/kolotocar.mp3')
+    await audio.play()
+  }
 }
