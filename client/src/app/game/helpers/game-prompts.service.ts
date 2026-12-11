@@ -24,7 +24,7 @@ export class GamePromptsService {
 
       const alert = await this.alertController.create({
         header,
-        message: `${message} <span role="img" aria-label="ta-da">🎉</span>\n`,
+        message: `${message} 🎉`,
         buttons: [buttonText],
       })
       await alert.present()
@@ -50,7 +50,7 @@ export class GamePromptsService {
 
       const alert = await this.alertController.create({
         header,
-        message: `${message} <span role="img" aria-label="thumb-down">👎</span>`,
+        message: `${message} 👎`,
         buttons: [buttonText],
       })
       await alert.present()

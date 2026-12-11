@@ -9,7 +9,7 @@
         <ion-item>
           <ion-label position="floating">{{'Settings.preferred_name' | translate}}</ion-label>
           <ion-input
-                  maxlength="50"
+                  [maxlength]="50"
                   [value]="playerName | async"
                   (ionChange)="setPlayerName($event)"
           ></ion-input>
@@ -29,7 +29,7 @@
           <ion-label>{{'Settings.sounds' | translate}}</ion-label>
           <ion-toggle
                   slot="end"
-                  [checked]="sounds | async"
+                  [checked]="!!(sounds | async)"
                   (ionChange)="setSounds($event)"
           ></ion-toggle>
         </ion-item>
@@ -39,7 +39,7 @@
           <ion-label>{{'Settings.popup_windows' | translate}}</ion-label>
           <ion-toggle
                   slot="end"
-                  [checked]="popUps | async"
+                  [checked]="!!(popUps | async)"
                   (ionChange)="setPopUps($event)"
           ></ion-toggle>
         </ion-item>
@@ -48,11 +48,11 @@
         <h3>{{'Settings.dark_theme' | translate}}</h3>
         <ion-item>
           <ion-label>{{'Settings.use_system_theme' | translate}}</ion-label>
-          <ion-checkbox slot="end" [checked]="systemTheme | async" (ionChange)="setSystemTheme($event)"></ion-checkbox>
+          <ion-checkbox slot="end" [checked]="!!(systemTheme | async)" (ionChange)="setSystemTheme($event)"></ion-checkbox>
         </ion-item>
         <ion-item>
           <ion-label>{{'Settings.use_dark_theme' | translate}}</ion-label>
-          <ion-toggle slot="end" [disabled]="systemTheme | async" [checked]="darkTheme | async" (ionChange)="setDarkTheme($event)"></ion-toggle>
+          <ion-toggle slot="end" [disabled]="!!(systemTheme | async)" [checked]="!!(darkTheme | async)" (ionChange)="setDarkTheme($event)"></ion-toggle>
         </ion-item>
       </ion-col>
       <ion-col size="12">

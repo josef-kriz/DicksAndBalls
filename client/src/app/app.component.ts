@@ -116,7 +116,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const preferred = await this.settingsService.getLanguage()
     if (!preferred || preferred === 'default') {
       const browserLang = this.translateService.getBrowserLang()
-      if (this.translateService.getLangs().includes(browserLang)) this.translateService.use(browserLang)
+      if (browserLang && this.translateService.getLangs().includes(browserLang)) this.translateService.use(browserLang)
       else this.translateService.use('en')
     } else this.translateService.use(preferred)
   }

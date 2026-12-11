@@ -44,7 +44,7 @@ export class SettingsComponent {
       await this.settingsService.setLanguage(event.detail.value)
       if (event.detail.value === 'default') {
         const browserLang = this.translateService.getBrowserLang()
-        if (this.translateService.getLangs().includes(browserLang)) this.translateService.use(browserLang)
+        if (browserLang && this.translateService.getLangs().includes(browserLang)) this.translateService.use(browserLang)
         else this.translateService.use('en')
       }
       else this.translateService.use(event.detail.value)

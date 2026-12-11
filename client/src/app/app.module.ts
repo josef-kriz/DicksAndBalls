@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser'
 import { RouteReuseStrategy } from '@angular/router'
 
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular'
-import { IonicStorageModule } from '@ionic/storage'
+import { IonicStorageModule } from '@ionic/storage-angular'
 
 import { AppComponent } from './app.component'
 import { AppRoutingModule } from './app-routing.module'
@@ -15,16 +15,12 @@ import { environment } from '../environments/environment'
 import { MainSocket } from './sockets/main.socket'
 import { ChatComponent } from './chat/chat.component'
 import { FormsModule } from '@angular/forms'
-import { NgxLinkifyjsModule } from 'ngx-linkifyjs'
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core'
-import { HttpClient, HttpClientModule } from '@angular/common/http'
-import { TranslateHttpLoader } from '@ngx-translate/http-loader'
+import { TranslateModule } from '@ngx-translate/core'
+import { HttpClientModule } from '@angular/common/http'
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader'
 import { DomService } from './services/dom.service'
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
-
-export function createTranslateLoader(http: HttpClient) {
-  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-}
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { LinkifyPipe } from './util/linkify.pipe'
 
 @NgModule({
     declarations: [
@@ -33,6 +29,7 @@ export function createTranslateLoader(http: HttpClient) {
         AboutComponent,
         RulesComponent,
         ChatComponent,
+        LinkifyPipe,
     ],
     imports: [
         AppRoutingModule,
@@ -42,18 +39,13 @@ export function createTranslateLoader(http: HttpClient) {
         HttpClientModule,
         IonicModule.forRoot(),
         IonicStorageModule.forRoot(),
-        NgxLinkifyjsModule.forRoot(),
         ServiceWorkerModule.register('ngsw-worker.js', {
             enabled: environment.production,
             registrationStrategy: 'registerWithDelay:5000',
         }),
         TranslateModule.forRoot({
-            defaultLanguage: 'en',
-            loader: {
-                provide: TranslateLoader,
-                useFactory: (createTranslateLoader),
-                deps: [HttpClient]
-            }
+            fallbackLang: 'en',
+            loader: provideTranslateHttpLoader({prefix:"./assets/i18n/", suffix:".json"}),
         }),
     ],
     providers: [

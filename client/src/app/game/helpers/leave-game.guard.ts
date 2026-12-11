@@ -1,4 +1,4 @@
-import { CanDeactivate } from '@angular/router';
+
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs'
 import { TranslateService } from '@ngx-translate/core'
@@ -9,7 +9,7 @@ export interface ComponentCanDeactivate {
 }
 
 @Injectable()
-export class LeaveGameGuard implements CanDeactivate<ComponentCanDeactivate> {
+export class LeaveGameGuard  {
   constructor(private translateService: TranslateService) {
   }
 

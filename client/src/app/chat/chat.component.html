@@ -1,4 +1,4 @@
-<ion-menu side="end" menuId="chat" contentId="main-content" swipeGesture="false" (ionDidOpen)="openChat()">
+<ion-menu side="end" menuId="chat" contentId="main-content" [swipeGesture]="false" (ionDidOpen)="openChat()">
   <ion-header>
     <ion-toolbar>
       <ion-title>
@@ -31,7 +31,7 @@
     </div>
   </ion-content>
   <ion-footer id="send">
-    <ion-input id="chat-input" [placeholder]="'Chat.enter_a_message' | translate" maxlength="500" [(ngModel)]="message"
+    <ion-input id="chat-input" [placeholder]="'Chat.enter_a_message' | translate" [maxlength]="500" [(ngModel)]="message"
                (keydown.enter)="sendMessage()"></ion-input>
     <ion-button fill="clear" [disabled]="message.length === 0" (click)="sendMessage()">
       <ion-icon slot="icon-only" name="send"></ion-icon>
