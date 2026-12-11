@@ -30,13 +30,13 @@ export function gameListener(socket: Socket): void {
         cb: () => socket.emit('table_event', tables.getTableUpdateMessage()),
     })
 
-    socket.on('table_event', async (message: AddTableMessage, callback?: Function) => {
+    socket.on('table_event', async (message: AddTableMessage, callback?: (error?: string, id?: string) => void) => {
         try {
             const newTable = tables.addTable(message.name)
             io.emit('table_event', tables.getTableUpdateMessage())
-            callback && callback(undefined, newTable.id)
+            if (callback) callback(undefined, newTable.id)
         } catch (e) {
-            callback && callback(e.message)
+            if (e instanceof Error && callback) callback(e.message)
         }
     })
 
@@ -65,7 +65,7 @@ export function gameListener(socket: Socket): void {
         }
     }
 
-    const joinTable = (message: JoinTableMessage, callback?: Function): void => {
+    const joinTable = (message: JoinTableMessage, callback?: (result: string) => void): void => {
         try {
             if (tableId !== message.id) {
                 socket.leave(tableId)
@@ -74,12 +74,14 @@ export function gameListener(socket: Socket): void {
             socket.join(tableId)
             socket.emit('server_event', tables.getGame(tableId).getGameStateMessage())
         } catch (e) {
-            socket.emit('server_event', createErrorMessage(e))
-            callback && callback(true)
+            if (e instanceof Error) {
+                socket.emit('server_event', createErrorMessage(e))
+                if (callback) callback(e.message)
+            }
         }
     }
 
-    const addPlayer = (message: AddPlayerMessage, callback?: Function): void => {
+    const addPlayer = (message: AddPlayerMessage, callback?: (result: string) => void): void => {
         try {
             tables.getGame(tableId).addPlayer({
                 id: clientId,
@@ -90,11 +92,11 @@ export function gameListener(socket: Socket): void {
                 loser: false,
             })
 
-            callback && callback('success')
+            if (callback) callback('success')
             io.to(tableId).emit('server_event', tables.getGame(tableId).getGameStateMessage())
             io.emit('table_event', tables.getTableUpdateMessage())
         } catch (e) {
-            callback && callback(e.message)
+            if (e instanceof Error && callback) callback(e.message)
         }
     }
 
@@ -108,7 +110,7 @@ export function gameListener(socket: Socket): void {
                 place: 0,
                 loser: false,
             } as PlayerUpdateMessage)
-        } catch (e) {
+        } catch {
             console.log('* Remove player error, skipping')
         } finally {
             io.emit('table_event', tables.getTableUpdateMessage())
@@ -124,7 +126,7 @@ export function gameListener(socket: Socket): void {
             io.to(tableId).emit('server_event', tables.getGame(tableId).getGameStateMessage())
             io.to(tableId).emit('server_event', tables.getGame(tableId).getGameUpdateMessage())
         } catch (e) {
-            socket.emit('server_event', createErrorMessage(e))
+            if (e instanceof Error) socket.emit('server_event', createErrorMessage(e))
         }
     }
 
@@ -141,7 +143,7 @@ export function gameListener(socket: Socket): void {
             for (const playerMessage of message.players)
                 io.to(`${playerMessage.player}`).emit('server_event', playerMessage.playerUpdate)
         } catch (e) {
-            socket.emit('server_event', createErrorMessage(e))
+            if (e instanceof Error) socket.emit('server_event', createErrorMessage(e))
         }
     }
 
@@ -151,7 +153,7 @@ export function gameListener(socket: Socket): void {
         tables.deregisterCallback(clientId)
     })
 
-    socket.on('player_event', async (message: ClientMessage, callback?: Function) => {
+    socket.on('player_event', async (message: ClientMessage, callback?: (result: string) => void) => {
         console.log(`* Message received from client ${clientId}:`, message)
         if (isJoinTableMessage(message)) joinTable(message, callback)
         else if (isAddPlayerMessage(message)) addPlayer(message, callback)

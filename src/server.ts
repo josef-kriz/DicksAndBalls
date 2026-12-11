@@ -1,4 +1,4 @@
-import express from 'express'
+import express, { Request, Response } from 'express'
 import * as socketIo from 'socket.io'
 import { gameListener } from './listeners/gameListener'
 import * as path from 'path'
@@ -10,7 +10,7 @@ const app = express()
 
 app.use(express.static('./client/www'))
 
-app.get('/*', function(req, res) {
+app.get('/{*splat}', (req: Request, res: Response) => {
     res.sendFile(path.join(__dirname, '../client/www', 'index.html'));
 })
 

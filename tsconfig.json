@@ -1,19 +1,11 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
-    "esModuleInterop": true,
-    "target": "es2016",
-    "strict": true,
-    "moduleResolution": "node",
-    "sourceMap": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": "./src",
     "outDir": "dist",
-    "baseUrl": ".",
-    "paths": {
-      "*": [
-        "node_modules/*",
-        "src/types/*"
-      ]
-    }
+    "types": ["node", "express"],
+    "skipLibCheck": true
   },
   "include": [
     "src/**/*"

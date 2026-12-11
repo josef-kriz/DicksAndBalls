@@ -8,6 +8,7 @@ _Note: Dicks and Balls is an unofficial translation. The original name is Prší
 ## Installation
 
 To successfully install and run the app just follow these simple steps:
+0. Have [Node 22+](https://nodejs.org/en/download) and [Yarn](https://yarnpkg.com/getting-started/install) installed
 1. Download/Clone this repository
 2. Open the terminal and go to the project root and then to the _client_ folder.
 3. Install the packages with `yarn install`
