@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core'
-import { SwUpdate } from '@angular/service-worker'
+import { SwUpdate, VersionReadyEvent } from '@angular/service-worker'
 import { AlertController } from '@ionic/angular'
 import { TranslateService } from '@ngx-translate/core'
-import { forkJoin, lastValueFrom, Subject } from 'rxjs'
+import { filter, forkJoin, lastValueFrom, Subject } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -12,10 +12,14 @@ export class UpdateService {
 
   constructor(private alertController: AlertController, private translateService: TranslateService, private updates: SwUpdate) {
     if (updates.isEnabled) {
-      updates.available.subscribe(async (event) => {
-        if (event.current.hash !== event.available.hash) {
-          this.updateAvailable$.next(true)
-          await this.showUpdateAlert()
+      updates.versionUpdates
+        .pipe(
+          filter((event): event is VersionReadyEvent => event.type === 'VERSION_READY')
+        ).subscribe(async (event) => {
+
+        if (event.currentVersion.hash !== event.latestVersion.hash) {
+          this.updateAvailable$.next(true);
+          await this.showUpdateAlert();
         }
       })
     }
@@ -47,7 +51,7 @@ export class UpdateService {
     })
 
     await alert.present()
-    const {role} = await alert.onWillDismiss()
+    const { role } = await alert.onWillDismiss()
 
     if (role === 'submit') {
       await this.updates.activateUpdate()
