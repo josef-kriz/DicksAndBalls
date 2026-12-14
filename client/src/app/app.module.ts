@@ -16,14 +16,13 @@ import { MainSocket } from './sockets/main.socket'
 import { ChatComponent } from './chat/chat.component'
 import { FormsModule } from '@angular/forms'
 import { TranslateModule } from '@ngx-translate/core'
-import { HttpClientModule } from '@angular/common/http'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader'
 import { DomService } from './services/dom.service'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LinkifyPipe } from './util/linkify.pipe'
 
-@NgModule({
-    declarations: [
+@NgModule({ declarations: [
         AppComponent,
         SettingsComponent,
         AboutComponent,
@@ -31,12 +30,10 @@ import { LinkifyPipe } from './util/linkify.pipe'
         ChatComponent,
         LinkifyPipe,
     ],
-    imports: [
-        AppRoutingModule,
+    bootstrap: [AppComponent], imports: [AppRoutingModule,
         BrowserModule,
         BrowserAnimationsModule,
         FormsModule,
-        HttpClientModule,
         IonicModule.forRoot(),
         IonicStorageModule.forRoot(),
         ServiceWorkerModule.register('ngsw-worker.js', {
@@ -45,15 +42,12 @@ import { LinkifyPipe } from './util/linkify.pipe'
         }),
         TranslateModule.forRoot({
             fallbackLang: 'en',
-            loader: provideTranslateHttpLoader({prefix:"./assets/i18n/", suffix:".json"}),
-        }),
-    ],
-    providers: [
+            loader: provideTranslateHttpLoader({ prefix: "./assets/i18n/", suffix: ".json" }),
+        })], providers: [
         DomService,
         { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
         MainSocket,
-    ],
-    bootstrap: [AppComponent]
-})
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule {
 }
