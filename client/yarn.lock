@@ -3272,27 +3272,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ngx-translate/core@npm:^17.0.0":
-  version: 17.0.0
-  resolution: "@ngx-translate/core@npm:17.0.0"
+"@ngx-translate/core@npm:^18.1.0":
+  version: 18.1.0
+  resolution: "@ngx-translate/core@npm:18.1.0"
   dependencies:
     tslib: "npm:^2.3.0"
   peerDependencies:
-    "@angular/common": ">=16"
-    "@angular/core": ">=16"
-  checksum: 10c0/c1f51c788c76081c5e13d7b504fe2e9a868d965e2f67d60b45260104f45096984f2a21bab62136754f51b70d41a01f30dced6f8518393a8d1f910ab7082923e3
+    "@angular/common": ">=18"
+    "@angular/core": ">=18"
+    rxjs: ">=7"
+  checksum: 10c0/6ed06ca2fc89cf522b0714a2ad2f23f1e8095e5cdd3dff14463503ac7029d7ba07e707a39fc146e2b833c4e8990ad467381de7a55cf5fa887df2d055086a7547
   languageName: node
   linkType: hard
 
-"@ngx-translate/http-loader@npm:^17.0.0":
-  version: 17.0.0
-  resolution: "@ngx-translate/http-loader@npm:17.0.0"
+"@ngx-translate/http-loader@npm:^18.1.0":
+  version: 18.1.0
+  resolution: "@ngx-translate/http-loader@npm:18.1.0"
   dependencies:
     tslib: "npm:^2.3.0"
   peerDependencies:
-    "@angular/common": ">=16"
-    "@angular/core": ">=16"
-  checksum: 10c0/88bfc4c965a990c807d730082619a7ea6ab01673feb16b6edd1a9ae2b3155d325677cb1f14bbc55979fd703d5b9932db62f2338295486a80150503d299e0d364
+    "@angular/common": ">=18"
+    "@angular/core": ">=18"
+    "@ngx-translate/core": ">=18.1.0"
+  checksum: 10c0/ec6385833b017c0afdcf000afd026b7c7b8d30147911b7d6a4b58c3a554daac906fe2cc3a17fc203803cc1a0f480696d96eb000f30b54ec57fc91de1813060ec
   languageName: node
   linkType: hard
 
@@ -6551,8 +6553,8 @@ __metadata:
     "@ionic/angular": "npm:8"
     "@ionic/angular-toolkit": "npm:11"
     "@ionic/storage-angular": "npm:^4.0.0"
-    "@ngx-translate/core": "npm:^17.0.0"
-    "@ngx-translate/http-loader": "npm:^17.0.0"
+    "@ngx-translate/core": "npm:^18.1.0"
+    "@ngx-translate/http-loader": "npm:^18.1.0"
     "@types/jasmine": "npm:~3.6.0"
     "@types/jasminewd2": "npm:~2.0.3"
     "@types/node": "npm:^12.11.1"
