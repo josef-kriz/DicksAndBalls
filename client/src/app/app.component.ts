@@ -1,21 +1,60 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
 
-import { MenuController, ModalController, Platform } from '@ionic/angular'
 import { AboutComponent } from './about/about.component'
 import { RulesComponent } from './rules/rules.component'
 import { SettingsComponent } from './settings/settings.component'
 import { SettingsService } from './settings/settings.service'
 import { TableService } from './services/table.service'
 import { isTableUpdateMessage, TableInfo, TableUpdateMessage } from './models/message'
-import { Router } from '@angular/router'
+import { Router, RouterLink } from '@angular/router'
 import { MenuService } from './services/menu.service'
 import { UpdateService } from './services/update.service'
-import { TranslateService } from '@ngx-translate/core'
+import { TranslatePipe, TranslateService } from '@ngx-translate/core'
+import { ChatComponent } from './chat/chat.component'
+import {
+  IonApp, IonBadge, IonButton, IonButtons, IonContent, IonFooter,
+  IonHeader, IonIcon, IonItem, IonLabel, IonList, IonListHeader,
+  IonMenu, IonMenuToggle,
+  IonRouterOutlet,
+  IonSplitPane,
+  IonTitle,
+  IonToolbar,
+  MenuController,
+  ModalController,
+  Platform
+} from '@ionic/angular/standalone'
+import { AsyncPipe, NgForOf, NgIf } from '@angular/common'
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
+  imports: [
+    TranslatePipe,
+    RouterLink,
+    ChatComponent,
+    IonRouterOutlet,
+    IonApp,
+    IonSplitPane,
+    IonMenu,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonButton,
+    IonIcon,
+    IonContent,
+    IonList,
+    IonListHeader,
+    IonLabel,
+    IonMenuToggle,
+    IonItem,
+    IonBadge,
+    IonFooter,
+    NgIf,
+    AsyncPipe,
+    NgForOf
+  ]
 })
 export class AppComponent implements OnInit, OnDestroy {
   selectedIndex = 0
@@ -44,7 +83,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     // subscribe to tables changes
-    this.tableService.getTables().subscribe(this.handleTablesMessage) // TODO error handling
+    this.tableService.getTables().subscribe(this.handleTablesMessage)
 
     const [isMenuEnabled] = await Promise.all([
       this.menuController.isEnabled('main-menu'),

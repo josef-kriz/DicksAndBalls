@@ -4,7 +4,7 @@ import { environment } from '../../environments/environment'
 import { Observable } from 'rxjs'
 import { share } from 'rxjs/operators'
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MainSocket {
   subscribersCounter: Record<string, number> = {}
   eventObservables$: Record<string, Observable<unknown>> = {}
@@ -22,10 +22,6 @@ export class MainSocket {
     return this.ioSocket.emit(eventName, ...args)
   }
 
-  // removeListener(eventName: string, callback?: Function) {
-  //   return this.ioSocket.off(eventName, callback);
-  // }
-
   removeAllListeners(eventName?: string) {
     return this.ioSocket.off(eventName)
   }
@@ -41,9 +37,12 @@ export class MainSocket {
         const listener = (data: T) => {
           observer.next(data)
         }
+
         this.ioSocket.on(eventName, listener)
+
         return () => {
           this.subscribersCounter[eventName]--
+
           if (this.subscribersCounter[eventName] === 0) {
             this.ioSocket.off(eventName, listener)
             delete this.eventObservables$[eventName]
@@ -53,6 +52,7 @@ export class MainSocket {
         share()
       )
     }
+
     return this.eventObservables$[eventName] as Observable<T>
   }
 }

@@ -181,3 +181,6 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+/.yarn/install-state.gz
+/.yarn/unplugged/

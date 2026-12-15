@@ -19,15 +19,3 @@ export interface SkippingTurn extends Action {
 }
 
 export type PlayerAction = CardPlayed | Draw | SkippingTurn
-
-export function isCardPlayedAction(action: PlayerAction): action is CardPlayed {
-    return action.action === 'card_played'
-}
-
-export function isDrawAction(action: PlayerAction): action is Draw {
-    return action.action === 'draw'
-}
-
-export function isSkippingTurnAction(action: PlayerAction): action is SkippingTurn {
-    return action.action === 'skipping_turn'
-}

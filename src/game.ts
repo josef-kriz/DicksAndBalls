@@ -1,13 +1,15 @@
-import { Card, sameCards, Suit, getUnshuffledDeck } from './models/card'
-import { Opponent, Player } from './models/player'
-import { GameStateMessage, GameUpdateMessage, PlayerUpdateMessage, TextMessage } from './models/message'
+import type { Card, Suit } from '@shared/types/card'
+import type { Opponent, Player } from '@shared/types/player'
+import type { GameStateMessage, GameUpdateMessage, PlayerUpdateMessage, TextMessage } from '@shared/types/message'
+import type { PlayerAction } from '@shared/types/playerAction'
+import { GameMessage } from './models/gameMessage'
 import {
+  getUnshuffledDeck,
   isCardPlayedAction,
   isDrawAction,
   isSkippingTurnAction,
-  PlayerAction
-} from './models/playerAction'
-import { GameMessage } from './models/gameMessage'
+  sameCards
+} from './helpers/functions'
 
 export class Game {
   private active = false
@@ -25,7 +27,7 @@ export class Game {
   }
 
   public getGameStateMessage(): GameStateMessage {
-    const {active} = this
+    const { active } = this
     return {
       type: 'game_state',
       active,
@@ -47,7 +49,7 @@ export class Game {
       type: 'game_update',
       deckTop: this.playedCards,
       message,
-      cardsInDeck: this.deck.length > 3 ? '3+' : `${this.deck.length}`,
+      cardsInDeck: this.deck.length > 3 ? '3+' : `${ this.deck.length }`,
       playerOnTurn: this.players[this.playerOnTurn].name,
       colorChangedTo: this.changeColorTo,
       skippingNextPlayer: this.skippingNextPlayer,
@@ -87,7 +89,7 @@ export class Game {
     const playerIndex = this.players.findIndex((player) => player.id === playerId)
     if (playerIndex !== -1) {
       console.log('# Player removed:', this.players[playerIndex])
-      // stop the game if there are less that 2 players or the player was in game (his cards would be lost)
+      // stop the game if there are less than 2 players or the player was in game (his cards would be lost)
       if (this.active && (this.players[playerIndex].cards.length > 0 || (this.players.length - this.getWaitingPlayersCount()) < 2)) this.stopGame()
       this.players.splice(playerIndex, 1)
       if (playerIndex < this.playerOnTurn) this.playerOnTurn--
@@ -170,7 +172,7 @@ export class Game {
         values: {
           value1: player.name,
           value2: {
-            translationId: `Card.${action.card.suit}.${action.card.value}.accusative`,
+            translationId: `Card.${ action.card.suit }.${ action.card.value }.accusative`,
           },
         },
       })
@@ -197,7 +199,7 @@ export class Game {
         })
       }
 
-      console.log(`# Action: Player ${playerId} played ${action.card.suit} ${action.card.value}`)
+      console.log(`# Action: Player ${ playerId } played ${ action.card.suit } ${ action.card.value }`)
 
       if (player.cards.length === 0) {
         player.place = this.getWinnersCount() + 1
@@ -212,7 +214,7 @@ export class Game {
           translationId: 'Messages.player_drew_cards',
           values: {
             value1: player.name,
-            value2: `${this.drawCount}`,
+            value2: `${ this.drawCount }`,
           },
         })
         for (let i = 0; i < this.drawCount; i++) this.drawCard(player)
@@ -228,7 +230,7 @@ export class Game {
         drewCards++
         this.drawCard(player)
       }
-      console.log(`# Action: Player ${playerId} drew a card`)
+      console.log(`# Action: Player ${ playerId } drew a card`)
     } else if (isSkippingTurnAction(action)) {
       this.skippingNextPlayer = false
       message.push({
@@ -237,7 +239,7 @@ export class Game {
           value1: player.name,
         },
       })
-      console.log(`# Action: Player ${playerId} skipped a turn`)
+      console.log(`# Action: Player ${ playerId } skipped a turn`)
     } else throw new Error('Messages.game_error_unknown_action')
 
     this.changePlayerOnTurn()
@@ -245,7 +247,7 @@ export class Game {
 
     if (this.active) {
       // if the last message is not one of those that end with an exclamation mark, add '.'
-      if (!['Messages.player_won'].includes(message[message.length - 1].translationId)) message.push({translationId: '.'})
+      if (!['Messages.player_won'].includes(message[message.length - 1].translationId)) message.push({ translationId: '.' })
       message.push({
         translationId: 'Messages.players_turn',
         values: {
@@ -437,7 +439,7 @@ export class Game {
   }
 
   private logGame(): void {
-    console.log(`#Move: on turn: ${this.players[this.playerOnTurn].name}`, `drawCount: ${this.drawCount}`, `skippingTurn: ${this.skippingNextPlayer}`, this.players, this.deck, this.playedCards)
+    console.log(`#Move: on turn: ${ this.players[this.playerOnTurn].name }`, `drawCount: ${ this.drawCount }`, `skippingTurn: ${ this.skippingNextPlayer }`, this.players, this.deck, this.playedCards)
   }
 
   // noinspection JSMethodCanBeStatic

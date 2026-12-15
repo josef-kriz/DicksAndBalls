@@ -1,13 +1,46 @@
 import { Component, OnInit, ViewChild } from '@angular/core'
-import { MenuController } from '@ionic/angular'
 import { ChatService, Message } from './chat.service'
 import { TableService } from '../services/table.service'
 import { SettingsService } from '../settings/settings.service'
+import {
+  IonButton,
+  IonButtons, IonContent, IonFooter,
+  IonHeader,
+  IonIcon, IonInput,
+  IonMenu,
+  IonText,
+  IonTitle,
+  IonToolbar,
+  MenuController
+} from '@ionic/angular/standalone'
+import { TranslatePipe } from '@ngx-translate/core'
+import { LinkifyPipe } from '../util/linkify.pipe'
+import { FormsModule } from '@angular/forms'
+import { AsyncPipe, NgForOf, NgIf } from '@angular/common'
 
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.scss'],
+  imports: [
+    IonMenu,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    TranslatePipe,
+    IonText,
+    IonButtons,
+    IonButton,
+    IonIcon,
+    IonContent,
+    IonFooter,
+    IonInput,
+    LinkifyPipe,
+    FormsModule,
+    NgIf,
+    AsyncPipe,
+    NgForOf
+  ]
 })
 export class ChatComponent implements OnInit {
   @ViewChild('chatContent') private readonly chatContent?: HTMLIonContentElement;

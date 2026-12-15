@@ -1,22 +1,23 @@
 import { Socket } from 'socket.io'
-import {
+import type {
     AddPlayerMessage,
     AddTableMessage,
     ChatMessage,
     ClientMessage,
     ErrorMessage,
-    isAddPlayerMessage,
-    isChangeGameMessage,
-    isJoinTableMessage,
-    isPlayersTurnMessage,
-    isRemovePlayerMessage,
     JoinTableMessage,
     PlayerUpdateMessage
-} from '../models/message'
+} from '@shared/types/message'
 import { v4 as uuidv4 } from 'uuid'
 import { io } from '../server'
-import { PlayerAction } from '../models/playerAction'
+import type { PlayerAction } from '@shared/types/playerAction'
 import { tables } from '../tables'
+import {
+    isAddPlayerMessage,
+    isChangeGameMessage,
+    isJoinTableMessage, isPlayersTurnMessage,
+    isRemovePlayerMessage
+} from '../helpers/functions'
 
 export function gameListener(socket: Socket): void {
     const clientId = socket.id

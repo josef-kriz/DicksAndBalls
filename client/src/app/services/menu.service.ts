@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs'
-import { MenuController } from '@ionic/angular'
+import { ReplaySubject } from 'rxjs'
+import { MenuController } from '@ionic/angular/standalone'
 
 @Injectable({
   providedIn: 'root'
 })
 export class MenuService {
-  menuEnabled$ = new Subject<boolean>()
+  menuEnabled$ = new ReplaySubject<boolean>(1)
 
   constructor(private menuController: MenuController) { }
 

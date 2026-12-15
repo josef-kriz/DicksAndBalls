@@ -4,7 +4,7 @@ import linkifyStr from 'linkify-string'
 type LinkifyOptions = NonNullable<Parameters<typeof linkifyStr>[1]>;
 
 @Pipe({
-  name: 'linkify',
+    name: 'linkify',
 })
 export class LinkifyPipe implements PipeTransform {
   transform(value: string | null | undefined, options?: LinkifyOptions): string {

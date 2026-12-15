@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core'
 import { MainSocket } from '../sockets/main.socket'
 import { Observable, BehaviorSubject, forkJoin, lastValueFrom } from 'rxjs'
 import { JoinTableMessage, TableInfo, TableUpdateMessage } from '../models/message'
-import { AddTableMessage } from '../../../../src/models/message'
 import { ChatService } from '../chat/chat.service'
 import { Router } from '@angular/router'
 import { tap } from 'rxjs/operators'
-import { AlertController, LoadingController, MenuController } from '@ionic/angular'
 import { focusOnAlertInput } from '../util/helpers'
 import { TranslateService } from '@ngx-translate/core'
+import type { AddTableMessage } from '@shared/types/message'
+import { AlertController, LoadingController, MenuController } from '@ionic/angular/standalone'
 
 const DEFAULT_TABLE: TableInfo = {
   id: 'main',
@@ -54,7 +54,10 @@ export class TableService {
 
   getTables(): Observable<TableUpdateMessage> {
     return this.socket.fromEvent<TableUpdateMessage>('table_event').pipe(
-      tap(message => this.tables = message.tables),
+      tap({
+        next: message => this.tables = message.tables,
+        error: () => this.showConnectionError()
+      }),
     )
   }
 
@@ -84,7 +87,7 @@ export class TableService {
 
     this.socket.emit('table_event', message, async (error?: string, id?: string) => {
       if (error) {
-        const translatedErrorMessage = await this.translateService.get(error).toPromise()
+        const translatedErrorMessage = await lastValueFrom(this.translateService.get(error))
         await this.showErrorAlert(translatedErrorMessage)
       } else if (id) {
         await this.router.navigate(['table', id])
@@ -171,7 +174,7 @@ export class TableService {
     this.reconnecting = true
 
     if (!(await this.loadingController.getTop())) {
-      const messageText = await this.translateService.get('Main.connection_error').toPromise()
+      const messageText = await lastValueFrom(this.translateService.get('Main.connection_error'))
       const message = await this.loadingController.create({
         message: messageText,
       })

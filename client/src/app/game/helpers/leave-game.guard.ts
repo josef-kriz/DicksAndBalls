@@ -8,7 +8,9 @@ export interface ComponentCanDeactivate {
   canDeactivate: () => boolean | Observable<boolean>;
 }
 
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class LeaveGameGuard  {
   constructor(private translateService: TranslateService) {
   }

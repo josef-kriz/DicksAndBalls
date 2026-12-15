@@ -1,5 +1,5 @@
 import { Game } from './game'
-import { TableInfo, TableUpdateMessage } from './models/message'
+import type { TableInfo, TableUpdateMessage } from '@shared/types/message'
 import { v4 as uuidv4 } from 'uuid'
 
 const MAX_TABLES = 3

@@ -2,7 +2,7 @@ import { Card, Suit } from './card'
 import { Opponent } from './player'
 import { PlayerAction } from './playerAction'
 
-interface Message {
+export interface Message {
     readonly type: string
 }
 
@@ -11,7 +11,7 @@ export interface ErrorMessage extends Message {
     message: string
 }
 
-// ------------------------- Client -------------------------
+// ------------------------- Client -> Server -------------------------
 
 export interface JoinTableMessage extends Message {
     type: 'join_table'
@@ -46,27 +46,7 @@ export type ClientMessage =
   ChangeGameStateMessage |
   PlayersTurnMessage
 
-export function isJoinTableMessage(message: Message): message is JoinTableMessage {
-    return message.type === 'join_table'
-}
-
-export function isAddPlayerMessage(message: Message): message is AddPlayerMessage {
-    return message.type === 'add_player'
-}
-
-export function isRemovePlayerMessage(message: ClientMessage): message is RemovePlayerMessage {
-    return message.type === 'remove_player'
-}
-
-export function isChangeGameMessage(message: Message): message is ChangeGameStateMessage {
-    return message.type === 'change_game'
-}
-
-export function isPlayersTurnMessage(message: Message): message is PlayersTurnMessage {
-    return message.type === 'players_turn'
-}
-
-// ------------------------- Server -------------------------
+// ------------------------- Server -> Client -------------------------
 
 export interface GameStateMessage extends Message {
     type: 'game_state'

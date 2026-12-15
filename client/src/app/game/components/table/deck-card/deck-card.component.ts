@@ -3,6 +3,8 @@ import { Card, getCardsAssetNumber, Suit } from '../../../../models/card'
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 import { SettingsService } from '../../../../settings/settings.service'
 import { animate, style, transition, trigger } from '@angular/animations'
+import { NgIf, NgSwitch, NgSwitchCase } from '@angular/common'
+import { TranslatePipe } from '@ngx-translate/core'
 
 @Component({
   selector: 'app-deck-card',
@@ -11,16 +13,22 @@ import { animate, style, transition, trigger } from '@angular/animations'
   animations: [
     trigger('enterAnimation', [
       transition(':enter', [
-        style({opacity: 0, transform: 'rotate(0)'}),
-        animate('300ms ease-out', style({opacity: 1, transform: '{{randomShift}}'})),
+        style({ opacity: 0, transform: 'rotate(0)' }),
+        animate('300ms ease-out', style({ opacity: 1, transform: '{{randomShift}}' })),
       ]),
     ]),
   ],
+  imports: [
+    NgIf,
+    NgSwitch,
+    TranslatePipe,
+    NgSwitchCase
+  ]
 })
 export class DeckCardComponent implements OnInit, OnChanges {
-  @Input() readonly card?: Card
-  @Input() readonly noTransform?: boolean
-  @Input() readonly colorChangedTo?: Suit
+  @Input() card?: Card
+  @Input() noTransform?: boolean
+  @Input() colorChangedTo?: Suit
 
   randomShift: string | null = null
   cardType = 'single-headed'

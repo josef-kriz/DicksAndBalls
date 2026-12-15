@@ -16,22 +16,49 @@ import {
   TextMessage,
 } from '../models/message'
 import inactivityDetection from './helpers/inactivity-detection'
-import { MenuController, Platform } from '@ionic/angular'
 import { SettingsService } from '../settings/settings.service'
 import { ComponentCanDeactivate } from './helpers/leave-game.guard'
-import { forkJoin, lastValueFrom, Observable } from 'rxjs'
+import { forkJoin, lastValueFrom, Observable, Subscription } from 'rxjs'
 import { ActivatedRoute } from '@angular/router'
 import { TableService } from '../services/table.service'
 import { MenuService } from '../services/menu.service'
 import { ChatService } from '../chat/chat.service'
 import { GamePromptsService } from './helpers/game-prompts.service'
-import { TranslateService } from '@ngx-translate/core'
+import { TranslatePipe, TranslateService } from '@ngx-translate/core'
 import { OnTurnTitleService } from './helpers/on-turn-title.service'
+import {
+  IonBadge,
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonIcon,
+  IonText,
+  MenuController,
+  Platform
+} from '@ionic/angular/standalone'
+import { PlayersComponent } from './components/players/players.component'
+import { AsyncPipe, NgIf } from '@angular/common'
+import { TableComponent } from './components/table/table.component'
+import { GameButtonComponent } from './components/game-button/game-button.component'
 
 @Component({
   selector: 'app-game',
   templateUrl: './game-page.component.html',
   styleUrls: ['./game-page.component.scss'],
+  imports: [
+    IonContent,
+    IonIcon,
+    IonText,
+    TranslatePipe,
+    PlayersComponent,
+    NgIf,
+    TableComponent,
+    IonFab,
+    AsyncPipe,
+    IonFabButton,
+    GameButtonComponent,
+    IonBadge
+  ]
 })
 export class GamePageComponent implements ComponentCanDeactivate {
   tableId = 'main'
@@ -59,6 +86,8 @@ export class GamePageComponent implements ComponentCanDeactivate {
 
   private error = false
 
+  private subscriptions: Subscription[] = []
+
   constructor(
     private chatService: ChatService,
     private gamePromptsService: GamePromptsService,
@@ -74,25 +103,24 @@ export class GamePageComponent implements ComponentCanDeactivate {
   ) {
   }
 
-  // noinspection JSUnusedGlobalSymbols
   ionViewWillEnter(): void {
     const id = this.route.snapshot.paramMap.get('tableId')
     if (id) {
       this.tableId = id
     }
 
-    this.gameService.getMessages().subscribe(
-      this.handleServerMessage,
-      () => this.error = true)
+    this.subscriptions.push(this.gameService.getMessages().subscribe({
+      next: this.handleServerMessage,
+      error: () => this.error = true
+    }))
 
-    this.gameService.onDisconnect().subscribe(
+    this.subscriptions.push(this.gameService.onDisconnect().subscribe(
       this.handleServerDisconnect,
-    )
+    ))
 
     this.tableService.joinTable(this.tableId)
   }
 
-  // noinspection JSUnusedGlobalSymbols
   ionViewWillLeave(): void {
     const message: RemovePlayerMessage = {
       type: 'remove_player',
@@ -101,6 +129,7 @@ export class GamePageComponent implements ComponentCanDeactivate {
     this.gameService.sendMessage(message)
     this.playerName = undefined
     this.gameService.dispose()
+    this.subscriptions.forEach(subscription => subscription.unsubscribe())
   }
 
   /**
@@ -120,9 +149,8 @@ export class GamePageComponent implements ComponentCanDeactivate {
   }
 
   private handleServerMessage = async (message: ServerMessage): Promise<void> => {
-    if (this.error) {
-      this.error = false
-    }
+    if (this.error) this.error = false
+
     if (isErrorMessage(message)) {
       await this.handleErrorMessage(message)
     } else if (isGameStateMessage(message)) {
@@ -143,7 +171,7 @@ export class GamePageComponent implements ComponentCanDeactivate {
   }
 
   private async handleGameStateUpdate(message: GameStateMessage): Promise<void> {
-    const {active, players} = message
+    const { active, players } = message
     this.active = active
     this.players = players
     this.participating = players.some(player => player.name === this.playerName)
@@ -192,7 +220,7 @@ export class GamePageComponent implements ComponentCanDeactivate {
     if (playerOnTurn === this.playerName && this.active) { // update page title and start inactivity detection (if sounds are allowed)
       await this.onTurnTitleService.addText()
       if (await this.settingsService.getSounds()) {
-        const inactivityTimeout = await this.platform.is('mobile') ? 10000 : undefined
+        const inactivityTimeout = this.platform.is('mobile') ? 10000 : undefined
         inactivityDetection.startDetecting(inactivityTimeout)
       }
     } else this.onTurnTitleService.removeText()
@@ -208,7 +236,7 @@ export class GamePageComponent implements ComponentCanDeactivate {
   }
 
   private async handlePlayerUpdate(message: PlayerUpdateMessage): Promise<void> {
-    const {cards, place, loser} = message
+    const { cards, place, loser } = message
 
     this.cards = cards
     this.isWinner = place > 0
@@ -230,7 +258,7 @@ export class GamePageComponent implements ComponentCanDeactivate {
       }
     }
 
-    return await this.translateService.get(message.translationId, message.values).toPromise()
+    return await lastValueFrom(this.translateService.get(message.translationId, message.values))
   }
 
   private async parseTextMessage(messages: TextMessage[]): Promise<string> {
@@ -252,7 +280,7 @@ export class GamePageComponent implements ComponentCanDeactivate {
     if (playersEl && playersEl.scrollWidth !== playersEl.clientWidth && playerEl) {
       const offset = playerEl.offsetLeft - playersEl.offsetWidth / 2 + playerEl.scrollWidth / 2
       const rangedOffset = Math.min(Math.max(offset, 0), playersEl.scrollWidth - playersEl.offsetWidth)
-      playersEl.scrollTo({behavior: 'smooth', left: rangedOffset})
+      playersEl.scrollTo({ behavior: 'smooth', left: rangedOffset })
     }
   }
 }

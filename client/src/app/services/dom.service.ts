@@ -8,7 +8,9 @@ import {
   Type,
 } from '@angular/core'
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class DomService {
   constructor(
     private appRef: ApplicationRef,

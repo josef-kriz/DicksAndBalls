@@ -1,4 +1,4 @@
-<ion-content id="game" fullscreen>
+<ion-content id="game" [fullscreen]="true">
   <div id="game-content">
     <h1 id="table-name">
       <ion-icon src="assets/icons/table.svg"></ion-icon>
@@ -18,7 +18,7 @@
     ></app-players>
     <div class="message" [class.error-message]="message?.error">
       <ion-text *ngIf="message"
-                [color]="message.error ? 'danger' : null">{{message.text}}</ion-text>
+                [color]="message.error ? 'danger' : undefined">{{message.text}}</ion-text>
     </div>
     <app-table
       [gameActive]="active"

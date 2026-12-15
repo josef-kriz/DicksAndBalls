@@ -1,14 +1,43 @@
 import { Component } from '@angular/core'
-import { ModalController } from '@ionic/angular'
 import { SettingsService } from './settings.service'
 import { Language } from '../models/language'
-import { TranslateService } from '@ngx-translate/core'
+import { TranslatePipe, TranslateService } from '@ngx-translate/core'
 import { OnTurnTitleService } from '../game/helpers/on-turn-title.service'
+import {
+  IonButton, IonCheckbox,
+  IonCol,
+  IonContent,
+  IonGrid,
+  IonIcon,
+  IonInput,
+  IonItem,
+  IonLabel,
+  IonRow, IonSelect, IonSelectOption, IonToggle, ModalController
+} from '@ionic/angular/standalone'
+import { AsyncPipe, NgForOf } from '@angular/common'
 
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.scss'],
+  imports: [
+    IonContent,
+    IonButton,
+    IonIcon,
+    TranslatePipe,
+    IonGrid,
+    IonRow,
+    IonCol,
+    IonItem,
+    IonLabel,
+    IonInput,
+    AsyncPipe,
+    IonSelect,
+    IonSelectOption,
+    IonToggle,
+    IonCheckbox,
+    NgForOf
+  ]
 })
 export class SettingsComponent {
   cardBacks = ['1', '2', '3', '4', '5', '6']

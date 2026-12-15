@@ -4,10 +4,16 @@
     "moduleResolution": "nodenext",
     "rootDir": "./src",
     "outDir": "dist",
+    "paths": {
+      "@shared/*": ["./shared/*"]
+    },
     "types": ["node", "express"],
     "skipLibCheck": true
   },
   "include": [
     "src/**/*"
+  ],
+  "references": [
+    { "path": "./shared" }
   ]
 }

@@ -4,26 +4,44 @@ import { Draw, PlayerAction, SkippingTurn } from '../../../models/player-action'
 import { ChangeGameStateMessage, PlayersTurnMessage } from '../../../models/message'
 import { GameService } from '../../game.service'
 import { SettingsService } from '../../../settings/settings.service'
+import { IonCol, IonGrid, IonIcon, IonRow } from '@ionic/angular/standalone'
+import { AsyncPipe, NgForOf, NgIf, SlicePipe } from '@angular/common'
+import { TranslatePipe } from '@ngx-translate/core'
+import { DeckCardComponent } from './deck-card/deck-card.component'
+import { CardsComponent } from './cards/cards.component'
 
 @Component({
   selector: 'app-table',
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],
+  imports: [
+    IonGrid,
+    IonRow,
+    IonCol,
+    AsyncPipe,
+    TranslatePipe,
+    IonIcon,
+    DeckCardComponent,
+    NgIf,
+    CardsComponent,
+    NgForOf,
+    SlicePipe
+  ]
 })
 export class TableComponent implements OnChanges {
-  @Input() readonly gameActive?: boolean
-  @Input() readonly playerName?: string
-  @Input() readonly participating?: boolean
-  @Input() readonly deckTop?: Card[]
-  @Input() readonly playerOnTurn?: string
-  @Input() readonly cards?: Card[]
-  @Input() readonly colorChangedTo?: Suit
-  @Input() readonly isSkippingTurn?: boolean
-  @Input() readonly isWinner?: boolean
-  @Input() readonly isLoser?: boolean
-  @Input() readonly shouldDraw?: number
-  @Input() readonly cardsInDeck?: string
-  @Input() readonly playersCount?: number
+  @Input() gameActive?: boolean
+  @Input() playerName?: string
+  @Input() participating?: boolean
+  @Input() deckTop?: Card[]
+  @Input() playerOnTurn?: string
+  @Input() cards?: Card[]
+  @Input() colorChangedTo?: Suit
+  @Input() isSkippingTurn?: boolean
+  @Input() isWinner?: boolean
+  @Input() isLoser?: boolean
+  @Input() shouldDraw?: number
+  @Input() cardsInDeck?: string
+  @Input() playersCount?: number
   @Output() nameChange: EventEmitter<string> = new EventEmitter()
 
   reversedDeck?: Card[]

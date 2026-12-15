@@ -11,7 +11,7 @@
     *ngIf="!participating"
     class="join-button"
     color="medium"
-    [disabled]="playersCount && playersCount >= 7"
+    [disabled]="!!playersCount && playersCount >= 7"
     (click)="joinGame()"
   >
     <ion-icon slot="start" name="person-add"></ion-icon>

@@ -4,13 +4,14 @@ import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 import { GameService } from '../../../game.service'
 import { AddPlayerMessage, PlayersTurnMessage } from '../../../../models/message'
 import { PlayerAction } from '../../../../models/player-action'
-import { AlertController, ModalController } from '@ionic/angular'
 import { SelectSuitComponent } from '../select-suit/select-suit.component'
 import { SettingsService } from '../../../../settings/settings.service'
 import { focusOnAlertInput } from '../../../../util/helpers'
-import { TranslateService } from '@ngx-translate/core'
+import { TranslatePipe, TranslateService } from '@ngx-translate/core'
 import { forkJoin, lastValueFrom, of } from 'rxjs'
 import { animate, animateChild, query, stagger, style, transition, trigger } from '@angular/animations'
+import { AlertController, IonButton, IonCol, IonGrid, IonIcon, IonRow, ModalController } from '@ionic/angular/standalone'
+import { NgForOf, NgIf } from '@angular/common'
 
 interface CardWithBackground extends Card {
   background: SafeStyle
@@ -30,26 +31,36 @@ interface CardWithBackground extends Card {
     ]),
     trigger('enterLeaveAnimation', [
       transition(':enter', [
-        style({opacity: 0, transform: 'translateX(100%)'}),
-        animate('250ms', style({opacity: 1, transform: 'translateX(0)'})),
+        style({ opacity: 0, transform: 'translateX(100%)' }),
+        animate('250ms', style({ opacity: 1, transform: 'translateX(0)' })),
       ]),
       transition(':leave', [
-        animate('300ms', style({opacity: 0, transform: 'translateY(-100%)'})),
+        animate('300ms', style({ opacity: 0, transform: 'translateY(-100%)' })),
       ]),
     ]),
   ],
+  imports: [
+    IonGrid,
+    IonRow,
+    IonCol,
+    IonButton,
+    IonIcon,
+    TranslatePipe,
+    NgIf,
+    NgForOf
+  ]
 })
 export class CardsComponent implements OnChanges {
-  @Input() readonly participating?: boolean
-  @Input() readonly gameActive?: boolean
-  @Input() readonly cards?: Card[]
-  @Input() readonly playerName?: string
-  @Input() readonly playerOnTurn?: string
-  @Input() readonly isWinner?: boolean
-  @Input() readonly isLoser?: boolean
-  @Input() readonly isSkippingTurn?: boolean
-  @Input() readonly shouldDraw?: number
-  @Input() readonly playersCount?: number
+  @Input() participating?: boolean
+  @Input() gameActive?: boolean
+  @Input() cards?: Card[]
+  @Input() playerName?: string
+  @Input() playerOnTurn?: string
+  @Input() isWinner?: boolean
+  @Input() isLoser?: boolean
+  @Input() isSkippingTurn?: boolean
+  @Input() shouldDraw?: number
+  @Input() playersCount?: number
   @Output() nameChange: EventEmitter<string> = new EventEmitter()
 
   cardType = 'single-headed'
