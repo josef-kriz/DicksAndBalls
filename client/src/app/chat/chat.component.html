@@ -3,13 +3,14 @@
     <ion-toolbar>
       <ion-title>
         {{'Chat.chat' | translate}} -
-        <ng-container *ngIf="currentTable$ | async as table">
-          <ion-text *ngIf="table.id === 'main'; else noTranslation"
-                    class="table-name">{{'Main.main' | translate}}</ion-text>
-          <ng-template #noTranslation>
+        @if (currentTable$ | async; as table) {
+          @if (table.id === 'main') {
+            <ion-text
+            class="table-name">{{'Main.main' | translate}}</ion-text>
+          } @else {
             <ion-text class="table-name">{{ table.name }}</ion-text>
-          </ng-template>
-        </ng-container>
+          }
+        }
       </ion-title>
       <ion-buttons slot="secondary">
         <ion-button (click)="closeChat()">
@@ -19,20 +20,24 @@
     </ion-toolbar>
   </ion-header>
   <ion-content #chatContent class="ion-padding-top">
-    <div *ngIf="messages.length === 0" id="no-messages">
-      {{'Chat.no_messages' | translate}}
-    </div>
-    <div *ngFor="let message of messages; trackBy: trackByMessageId" class="message-container"
-         [class.own]="message.own">
-      <div class="message">
-        <ion-text class="author" [color]="message.own ? 'primary' : 'medium'">{{message.author}}</ion-text>
-        <div class="text" [innerHTML]="message.text | linkify"></div>
+    @if (messages.length === 0) {
+      <div id="no-messages">
+        {{'Chat.no_messages' | translate}}
       </div>
-    </div>
+    }
+    @for (message of messages; track trackByMessageId($index, message)) {
+      <div class="message-container"
+        [class.own]="message.own">
+        <div class="message">
+          <ion-text class="author" [color]="message.own ? 'primary' : 'medium'">{{message.author}}</ion-text>
+          <div class="text" [innerHTML]="message.text | linkify"></div>
+        </div>
+      </div>
+    }
   </ion-content>
   <ion-footer id="send">
     <ion-input id="chat-input" [placeholder]="'Chat.enter_a_message' | translate" [maxlength]="500" [(ngModel)]="message"
-               (keydown.enter)="sendMessage()"></ion-input>
+    (keydown.enter)="sendMessage()"></ion-input>
     <ion-button fill="clear" [disabled]="message.length === 0" (click)="sendMessage()">
       <ion-icon slot="icon-only" name="send"></ion-icon>
     </ion-button>

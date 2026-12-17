@@ -9,9 +9,9 @@
         <ion-item>
           <ion-label position="floating">{{'Settings.preferred_name' | translate}}</ion-label>
           <ion-input
-                  [maxlength]="50"
-                  [value]="playerName | async"
-                  (ionChange)="setPlayerName($event)"
+            [maxlength]="50"
+            [value]="playerName | async"
+            (ionChange)="setPlayerName($event)"
           ></ion-input>
         </ion-item>
       </ion-col>
@@ -20,7 +20,9 @@
           <ion-label position="stacked">{{'Settings.language' | translate}}</ion-label>
           <ion-select [cancelText]="'cancel' | translate" [okText]="'select' | translate" [value]="language | async" (ionChange)="setLanguage($event)">
             <ion-select-option value="default">{{'Settings.browser_default_language' | translate}}</ion-select-option>
-            <ion-select-option *ngFor="let language of availableLanguages" [value]="language.id">{{language.displayText}}</ion-select-option>
+            @for (language of availableLanguages; track language) {
+              <ion-select-option [value]="language.id">{{language.displayText}}</ion-select-option>
+            }
           </ion-select>
         </ion-item>
       </ion-col>
@@ -28,9 +30,9 @@
         <ion-item>
           <ion-label>{{'Settings.sounds' | translate}}</ion-label>
           <ion-toggle
-                  slot="end"
-                  [checked]="!!(sounds | async)"
-                  (ionChange)="setSounds($event)"
+            slot="end"
+            [checked]="!!(sounds | async)"
+            (ionChange)="setSounds($event)"
           ></ion-toggle>
         </ion-item>
       </ion-col>
@@ -38,9 +40,9 @@
         <ion-item>
           <ion-label>{{'Settings.popup_windows' | translate}}</ion-label>
           <ion-toggle
-                  slot="end"
-                  [checked]="!!(popUps | async)"
-                  (ionChange)="setPopUps($event)"
+            slot="end"
+            [checked]="!!(popUps | async)"
+            (ionChange)="setPopUps($event)"
           ></ion-toggle>
         </ion-item>
       </ion-col>
@@ -60,26 +62,28 @@
         <ion-label class="ion-padding-start">{{'Settings.card_back' | translate}}</ion-label>
         <ion-grid>
           <ion-row>
-            <ion-col *ngFor="let back of cardBacks" size="2">
-              <img
-                      class="clickable-card"
-                      [class.selected-card]="(cardBack | async) === back"
-                      role="button"
-                      [src]="'assets/cards/back/' + back + '.svg'"
-                      [alt]="('Game.card_back' | translate) + ' ' + back"
-                      (click)="setCardBack(back)"
-              />
-            </ion-col>
-          </ion-row>
-        </ion-grid>
-        <ion-item>
-          <ion-label position="floating">{{'Settings.type' | translate}}</ion-label>
-          <ion-select [cancelText]="'cancel' | translate" [okText]="'select' | translate" (ionChange)="setCardType($event)">
-            <ion-select-option value="single-headed">{{'Settings.single_headed' | translate}}</ion-select-option>
-            <ion-select-option value="double-headed">{{'Settings.double_headed' | translate}}</ion-select-option>
-          </ion-select>
-        </ion-item>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
-</ion-content>
+            @for (back of cardBacks; track back) {
+              <ion-col size="2">
+                <img
+                  class="clickable-card"
+                  [class.selected-card]="(cardBack | async) === back"
+                  role="button"
+                  [src]="'assets/cards/back/' + back + '.svg'"
+                  [alt]="('Game.card_back' | translate) + ' ' + back"
+                  (click)="setCardBack(back)"
+                  />
+                </ion-col>
+              }
+            </ion-row>
+          </ion-grid>
+          <ion-item>
+            <ion-label position="floating">{{'Settings.type' | translate}}</ion-label>
+            <ion-select [cancelText]="'cancel' | translate" [okText]="'select' | translate" (ionChange)="setCardType($event)">
+              <ion-select-option value="single-headed">{{'Settings.single_headed' | translate}}</ion-select-option>
+              <ion-select-option value="double-headed">{{'Settings.double_headed' | translate}}</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-content>

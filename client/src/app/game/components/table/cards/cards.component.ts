@@ -11,7 +11,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core'
 import { forkJoin, lastValueFrom, of } from 'rxjs'
 import { animate, animateChild, query, stagger, style, transition, trigger } from '@angular/animations'
 import { AlertController, IonButton, IonCol, IonGrid, IonIcon, IonRow, ModalController } from '@ionic/angular/standalone'
-import { NgForOf, NgIf } from '@angular/common'
 
 interface CardWithBackground extends Card {
   background: SafeStyle
@@ -45,10 +44,8 @@ interface CardWithBackground extends Card {
     IonCol,
     IonButton,
     IonIcon,
-    TranslatePipe,
-    NgIf,
-    NgForOf
-  ]
+    TranslatePipe
+]
 })
 export class CardsComponent implements OnChanges {
   @Input() participating?: boolean

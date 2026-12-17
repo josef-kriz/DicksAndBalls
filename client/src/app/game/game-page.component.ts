@@ -37,7 +37,7 @@ import {
   Platform
 } from '@ionic/angular/standalone'
 import { PlayersComponent } from './components/players/players.component'
-import { AsyncPipe, NgIf } from '@angular/common'
+import { AsyncPipe } from '@angular/common'
 import { TableComponent } from './components/table/table.component'
 import { GameButtonComponent } from './components/game-button/game-button.component'
 
@@ -51,7 +51,6 @@ import { GameButtonComponent } from './components/game-button/game-button.compon
     IonText,
     TranslatePipe,
     PlayersComponent,
-    NgIf,
     TableComponent,
     IonFab,
     AsyncPipe,

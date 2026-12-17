@@ -5,7 +5,7 @@ import { ChangeGameStateMessage, PlayersTurnMessage } from '../../../models/mess
 import { GameService } from '../../game.service'
 import { SettingsService } from '../../../settings/settings.service'
 import { IonCol, IonGrid, IonIcon, IonRow } from '@ionic/angular/standalone'
-import { AsyncPipe, NgForOf, NgIf, SlicePipe } from '@angular/common'
+import { AsyncPipe, SlicePipe } from '@angular/common'
 import { TranslatePipe } from '@ngx-translate/core'
 import { DeckCardComponent } from './deck-card/deck-card.component'
 import { CardsComponent } from './cards/cards.component'
@@ -22,9 +22,7 @@ import { CardsComponent } from './cards/cards.component'
     TranslatePipe,
     IonIcon,
     DeckCardComponent,
-    NgIf,
     CardsComponent,
-    NgForOf,
     SlicePipe
   ]
 })
@@ -89,7 +87,7 @@ export class TableComponent implements OnChanges {
    * @param card combines the value and suit to create a unique key
    */
   trackByCard(index: number, card: Card): string {
-    return `${card.value}${card.suit}`
+    return `${ card.value }${ card.suit }`
   }
 
   private drawCard(): void {

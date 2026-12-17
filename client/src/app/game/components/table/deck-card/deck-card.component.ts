@@ -3,7 +3,7 @@ import { Card, getCardsAssetNumber, Suit } from '../../../../models/card'
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 import { SettingsService } from '../../../../settings/settings.service'
 import { animate, style, transition, trigger } from '@angular/animations'
-import { NgIf, NgSwitch, NgSwitchCase } from '@angular/common'
+
 import { TranslatePipe } from '@ngx-translate/core'
 
 @Component({
@@ -19,11 +19,8 @@ import { TranslatePipe } from '@ngx-translate/core'
     ]),
   ],
   imports: [
-    NgIf,
-    NgSwitch,
-    TranslatePipe,
-    NgSwitchCase
-  ]
+    TranslatePipe
+]
 })
 export class DeckCardComponent implements OnInit, OnChanges {
   @Input() card?: Card

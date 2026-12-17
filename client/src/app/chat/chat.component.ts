@@ -4,9 +4,12 @@ import { TableService } from '../services/table.service'
 import { SettingsService } from '../settings/settings.service'
 import {
   IonButton,
-  IonButtons, IonContent, IonFooter,
+  IonButtons,
+  IonContent,
+  IonFooter,
   IonHeader,
-  IonIcon, IonInput,
+  IonIcon,
+  IonInput,
   IonMenu,
   IonText,
   IonTitle,
@@ -16,7 +19,7 @@ import {
 import { TranslatePipe } from '@ngx-translate/core'
 import { LinkifyPipe } from '../util/linkify.pipe'
 import { FormsModule } from '@angular/forms'
-import { AsyncPipe, NgForOf, NgIf } from '@angular/common'
+import { AsyncPipe } from '@angular/common'
 
 @Component({
   selector: 'app-chat',
@@ -37,13 +40,11 @@ import { AsyncPipe, NgForOf, NgIf } from '@angular/common'
     IonInput,
     LinkifyPipe,
     FormsModule,
-    NgIf,
-    AsyncPipe,
-    NgForOf
+    AsyncPipe
   ]
 })
 export class ChatComponent implements OnInit {
-  @ViewChild('chatContent') private readonly chatContent?: HTMLIonContentElement;
+  @ViewChild('chatContent') private readonly chatContent?: HTMLIonContentElement
   messages: Message[] = []
   message = ''
   unread = 0

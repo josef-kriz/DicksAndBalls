@@ -4,7 +4,7 @@ import { SettingsService } from '../../../settings/settings.service'
 import { animate, animateChild, query, stagger, style, transition, trigger } from '@angular/animations'
 import { IonBadge, IonIcon } from '@ionic/angular/standalone'
 import { TranslatePipe } from '@ngx-translate/core'
-import { NgForOf, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common'
+
 
 @Component({
   selector: 'app-players',
@@ -31,13 +31,8 @@ import { NgForOf, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular
   imports: [
     IonIcon,
     IonBadge,
-    TranslatePipe,
-    NgSwitch,
-    NgForOf,
-    NgIf,
-    NgSwitchCase,
-    NgSwitchDefault
-  ]
+    TranslatePipe
+]
 })
 export class PlayersComponent implements OnInit {
   @Input() players?: Opponent[]

@@ -4,7 +4,8 @@ import { Language } from '../models/language'
 import { TranslatePipe, TranslateService } from '@ngx-translate/core'
 import { OnTurnTitleService } from '../game/helpers/on-turn-title.service'
 import {
-  IonButton, IonCheckbox,
+  IonButton,
+  IonCheckbox,
   IonCol,
   IonContent,
   IonGrid,
@@ -12,9 +13,13 @@ import {
   IonInput,
   IonItem,
   IonLabel,
-  IonRow, IonSelect, IonSelectOption, IonToggle, ModalController
+  IonRow,
+  IonSelect,
+  IonSelectOption,
+  IonToggle,
+  ModalController
 } from '@ionic/angular/standalone'
-import { AsyncPipe, NgForOf } from '@angular/common'
+import { AsyncPipe } from '@angular/common'
 
 @Component({
   selector: 'app-settings',
@@ -35,8 +40,7 @@ import { AsyncPipe, NgForOf } from '@angular/common'
     IonSelect,
     IonSelectOption,
     IonToggle,
-    IonCheckbox,
-    NgForOf
+    IonCheckbox
   ]
 })
 export class SettingsComponent {
@@ -75,8 +79,7 @@ export class SettingsComponent {
         const browserLang = this.translateService.getBrowserLang()
         if (browserLang && this.translateService.getLangs().includes(browserLang)) this.translateService.use(browserLang)
         else this.translateService.use('en')
-      }
-      else this.translateService.use(event.detail.value)
+      } else this.translateService.use(event.detail.value)
     }
   }
 

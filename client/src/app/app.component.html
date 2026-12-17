@@ -17,24 +17,27 @@
             <ion-label>{{ 'Main.tables' | translate }}</ion-label>
           </ion-list-header>
 
-          <ion-menu-toggle auto-hide="false" *ngFor="let table of tables; let i = index">
-            <ion-item
-              [button]="true"
-              routerDirection="root"
-              [routerLink]="['table', table.id]"
-              lines="none"
-              [detail]="false"
-              [class.selected]="selectedIndex === i"
-              (click)="selectedIndex = i">
-              <ion-label *ngIf="table.id === 'main'; else noTranslation"
-                         class="table-name">{{ 'Main.main' | translate }}
-              </ion-label>
-              <ng-template #noTranslation>
-                <ion-label class="table-name">{{ table.name }}</ion-label>
-              </ng-template>
-              <ion-badge slot="end">{{ table.playersCount }}</ion-badge>
-            </ion-item>
-          </ion-menu-toggle>
+          @for (table of tables; track table; let i = $index) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item
+                [button]="true"
+                routerDirection="root"
+                [routerLink]="['table', table.id]"
+                lines="none"
+                [detail]="false"
+                [class.selected]="selectedIndex === i"
+                (click)="selectedIndex = i">
+                @if (table.id === 'main') {
+                  <ion-label
+                    class="table-name">{{ 'Main.main' | translate }}
+                  </ion-label>
+                } @else {
+                  <ion-label class="table-name">{{ table.name }}</ion-label>
+                }
+                <ion-badge slot="end">{{ table.playersCount }}</ion-badge>
+              </ion-item>
+            </ion-menu-toggle>
+          }
           <ion-item [button]="true" lines="none" [detail]="false" (click)="addTable()">
             <ion-icon slot="start" ios="add-outline" md="add-sharp"></ion-icon>
             <ion-label>{{ 'Main.add_table' | translate }}</ion-label>
@@ -43,18 +46,20 @@
       </ion-content>
       <ion-footer>
         <ion-list>
-          <ion-item *ngIf="updateAvailable$ | async" [button]="true" lines="none" [detail]="false"
-                    (click)="showUpdateAlert()">
-            <ion-icon color="danger" slot="start" ios="alert-circle-outline" md="alert-circle-sharp"></ion-icon>
-            <ion-label>{{ 'Main.new_version_available' | translate }}</ion-label>
-          </ion-item>
+          @if (updateAvailable$ | async) {
+            <ion-item [button]="true" lines="none" [detail]="false"
+              (click)="showUpdateAlert()">
+              <ion-icon color="danger" slot="start" ios="alert-circle-outline" md="alert-circle-sharp"></ion-icon>
+              <ion-label>{{ 'Main.new_version_available' | translate }}</ion-label>
+            </ion-item>
+          }
           <ion-item [button]="true" lines="none" [detail]="false" (click)="openRules()">
             <ion-icon slot="start" ios="help-circle-outline" md="help-circle-sharp"></ion-icon>
             <ion-label>{{ 'Main.rules' | translate }}</ion-label>
           </ion-item>
           <ion-item [button]="true" lines="none" [detail]="false" (click)="openAbout()">
             <ion-icon slot="start" ios="information-circle-outline"
-                      md="information-circle-sharp"></ion-icon>
+            md="information-circle-sharp"></ion-icon>
             <ion-label>{{ 'Main.about' | translate }}</ion-label>
           </ion-item>
           <ion-item class="ion-hide-lg-down" [button]="true" lines="none" [detail]="false" (click)="hideMenu()">

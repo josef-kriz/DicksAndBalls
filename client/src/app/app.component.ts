@@ -12,9 +12,20 @@ import { UpdateService } from './services/update.service'
 import { TranslatePipe, TranslateService } from '@ngx-translate/core'
 import { ChatComponent } from './chat/chat.component'
 import {
-  IonApp, IonBadge, IonButton, IonButtons, IonContent, IonFooter,
-  IonHeader, IonIcon, IonItem, IonLabel, IonList, IonListHeader,
-  IonMenu, IonMenuToggle,
+  IonApp,
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonFooter,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonListHeader,
+  IonMenu,
+  IonMenuToggle,
   IonRouterOutlet,
   IonSplitPane,
   IonTitle,
@@ -23,7 +34,7 @@ import {
   ModalController,
   Platform
 } from '@ionic/angular/standalone'
-import { AsyncPipe, NgForOf, NgIf } from '@angular/common'
+import { AsyncPipe } from '@angular/common'
 
 @Component({
   selector: 'app-root',
@@ -51,9 +62,7 @@ import { AsyncPipe, NgForOf, NgIf } from '@angular/common'
     IonItem,
     IonBadge,
     IonFooter,
-    NgIf,
-    AsyncPipe,
-    NgForOf
+    AsyncPipe
   ]
 })
 export class AppComponent implements OnInit, OnDestroy {
