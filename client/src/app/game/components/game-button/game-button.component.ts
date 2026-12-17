@@ -1,7 +1,7 @@
 import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
 import { GameService } from '../../game.service'
 import { ChangeGameStateMessage, RemovePlayerMessage } from '../../../models/message'
-import { IonButton } from '@ionic/angular/standalone'
+import { IonButton } from '@ionic/angular'
 import { TranslatePipe } from '@ngx-translate/core'
 
 @Component({

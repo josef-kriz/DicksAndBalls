@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core'
 import { forkJoin, lastValueFrom } from 'rxjs'
 import { DomService } from '../../services/dom.service'
 import { FireworksComponent } from '../components/fireworks/fireworks.component'
-import { AlertController } from '@ionic/angular/standalone'
+import { AlertController } from '@ionic/angular'
 
 @Injectable({
   providedIn: 'root',

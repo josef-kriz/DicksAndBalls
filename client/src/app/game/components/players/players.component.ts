@@ -2,7 +2,7 @@ import { Component, inject, Input, OnInit } from '@angular/core'
 import { Opponent } from '../../../models/opponent'
 import { SettingsService } from '../../../settings/settings.service'
 import { animate, animateChild, query, stagger, style, transition, trigger } from '@angular/animations'
-import { IonBadge, IonIcon } from '@ionic/angular/standalone'
+import { IonBadge, IonIcon } from '@ionic/angular'
 import { TranslatePipe } from '@ngx-translate/core'
 
 

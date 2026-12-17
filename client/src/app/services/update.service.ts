@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core'
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker'
-import { AlertController } from '@ionic/angular'
+import { AlertController } from '@ionic/angular/lazy'
 import { TranslateService } from '@ngx-translate/core'
 import { filter, forkJoin, lastValueFrom, Subject } from 'rxjs'
 

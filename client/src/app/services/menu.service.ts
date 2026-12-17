@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core'
 import { ReplaySubject } from 'rxjs'
-import { MenuController } from '@ionic/angular/standalone'
+import { MenuController } from '@ionic/angular'
 
 @Injectable({
   providedIn: 'root'

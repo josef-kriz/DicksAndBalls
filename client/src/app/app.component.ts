@@ -33,7 +33,7 @@ import {
   MenuController,
   ModalController,
   Platform
-} from '@ionic/angular/standalone'
+} from '@ionic/angular'
 import { AsyncPipe } from '@angular/common'
 
 @Component({

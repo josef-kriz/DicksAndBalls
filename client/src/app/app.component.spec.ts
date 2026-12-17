@@ -1,7 +1,7 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
 import { TestBed, waitForAsync } from '@angular/core/testing'
 
-import { Platform } from '@ionic/angular'
+import { Platform } from '@ionic/angular/lazy'
 import { SplashScreen } from '@ionic-native/splash-screen/ngx'
 import { StatusBar } from '@ionic-native/status-bar/ngx'
 import { RouterTestingModule } from '@angular/router/testing'

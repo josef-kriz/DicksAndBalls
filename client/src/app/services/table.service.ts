@@ -8,7 +8,7 @@ import { tap } from 'rxjs/operators'
 import { focusOnAlertInput } from '../util/helpers'
 import { TranslateService } from '@ngx-translate/core'
 import type { AddTableMessage } from '@shared/types/message'
-import { AlertController, LoadingController, MenuController } from '@ionic/angular/standalone'
+import { AlertController, LoadingController, MenuController } from '@ionic/angular'
 
 const DEFAULT_TABLE: TableInfo = {
   id: 'main',

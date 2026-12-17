@@ -18,7 +18,7 @@ import {
   IonIcon,
   IonRow,
   ModalController
-} from '@ionic/angular/standalone'
+} from '@ionic/angular'
 
 interface CardWithBackground extends Card {
   background: SafeStyle

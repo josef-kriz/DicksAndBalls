@@ -35,7 +35,7 @@ import {
   IonText,
   MenuController,
   Platform
-} from '@ionic/angular/standalone'
+} from '@ionic/angular'
 import { PlayersComponent } from './components/players/players.component'
 import { AsyncPipe } from '@angular/common'
 import { TableComponent } from './components/table/table.component'

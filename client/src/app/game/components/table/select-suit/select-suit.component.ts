@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core'
 import { Suit } from '../../../../models/card'
-import { IonButton, IonCol, IonGrid, IonRow, IonText, ModalController } from '@ionic/angular/standalone'
+import { IonButton, IonCol, IonGrid, IonRow, IonText, ModalController } from '@ionic/angular'
 import { TranslatePipe } from '@ngx-translate/core'
 
 @Component({

@@ -15,7 +15,7 @@ import {
   IonTitle,
   IonToolbar,
   MenuController
-} from '@ionic/angular/standalone'
+} from '@ionic/angular'
 import { TranslatePipe } from '@ngx-translate/core'
 import { LinkifyPipe } from '../util/linkify.pipe'
 import { FormsModule } from '@angular/forms'

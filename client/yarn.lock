@@ -2888,32 +2888,35 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ionic/angular@npm:8":
-  version: 8.8.21
-  resolution: "@ionic/angular@npm:8.8.21"
+"@ionic/angular@npm:^9.0.0":
+  version: 9.1.1
+  resolution: "@ionic/angular@npm:9.1.1"
   dependencies:
-    "@ionic/core": "npm:8.8.21"
+    "@ionic/core": "npm:9.1.1"
     ionicons: "npm:^8.1.1"
     jsonc-parser: "npm:^3.0.0"
     tslib: "npm:^2.3.0"
   peerDependencies:
-    "@angular/core": ">=16.0.0"
-    "@angular/forms": ">=16.0.0"
-    "@angular/router": ">=16.0.0"
+    "@angular/core": ">=18.0.0"
+    "@angular/forms": ">=18.0.0"
+    "@angular/router": ">=18.0.0"
     rxjs: ">=7.5.0"
     zone.js: ">=0.13.0"
-  checksum: 10c0/f012fb0748ef85645a41abb1edcbcc3047126f4c5978928c0c1fd46386a574918fad401e760819f2932406e77b462830043aa85ae1ceed2cd0fd8358be0f320d
+  peerDependenciesMeta:
+    zone.js:
+      optional: true
+  checksum: 10c0/6fcf8b6e1b1e695e6b2933600682c593caf6a1e4af09eef580d8f189bcd6ff8a543ac374f3295d08cc221fdbed0234a81cf4a650f348d96219871bf644c0fef2
   languageName: node
   linkType: hard
 
-"@ionic/core@npm:8.8.21":
-  version: 8.8.21
-  resolution: "@ionic/core@npm:8.8.21"
+"@ionic/core@npm:9.1.1":
+  version: 9.1.1
+  resolution: "@ionic/core@npm:9.1.1"
   dependencies:
-    "@stencil/core": "npm:4.45.5"
+    "@stencil/core": "npm:^4.45.5"
     ionicons: "npm:^8.1.1"
     tslib: "npm:^2.1.0"
-  checksum: 10c0/ffe0574790c4ea657c16e97bb080dbcbda0d7a8831484ef298de46f9a3c909d262d171f824befc691c8d3a7a93c47d6dbc5a7cc692dee4d4d3d1ac778556d670
+  checksum: 10c0/bc5686bab6dd108753ad0f55ff73e8dcb956021f867e5e0c94040568b33ae1f2c2d6eb9bdce61b6092b3dc1bf8f61bf5912f53ec4a4dcdabfc7f530df920f2e7
   languageName: node
   linkType: hard
 
@@ -4490,42 +4493,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stencil/core@npm:4.45.5":
-  version: 4.45.5
-  resolution: "@stencil/core@npm:4.45.5"
-  dependencies:
-    "@rollup/rollup-darwin-arm64": "npm:4.44.0"
-    "@rollup/rollup-darwin-x64": "npm:4.44.0"
-    "@rollup/rollup-linux-arm64-gnu": "npm:4.44.0"
-    "@rollup/rollup-linux-arm64-musl": "npm:4.44.0"
-    "@rollup/rollup-linux-x64-gnu": "npm:4.44.0"
-    "@rollup/rollup-linux-x64-musl": "npm:4.44.0"
-    "@rollup/rollup-win32-arm64-msvc": "npm:4.44.0"
-    "@rollup/rollup-win32-x64-msvc": "npm:4.44.0"
-  dependenciesMeta:
-    "@rollup/rollup-darwin-arm64":
-      optional: true
-    "@rollup/rollup-darwin-x64":
-      optional: true
-    "@rollup/rollup-linux-arm64-gnu":
-      optional: true
-    "@rollup/rollup-linux-arm64-musl":
-      optional: true
-    "@rollup/rollup-linux-x64-gnu":
-      optional: true
-    "@rollup/rollup-linux-x64-musl":
-      optional: true
-    "@rollup/rollup-win32-arm64-msvc":
-      optional: true
-    "@rollup/rollup-win32-x64-msvc":
-      optional: true
-  bin:
-    stencil: bin/stencil
-  checksum: 10c0/14df08c25f685e1a6275277eefad11b1b6cb6e5c54ec075fff9c537710844b3cd2a3f78705be2d87b9e243d29ccd40f34f23a44290df31fbd786d1de82c86837
-  languageName: node
-  linkType: hard
-
-"@stencil/core@npm:^4.43.5":
+"@stencil/core@npm:^4.43.5, @stencil/core@npm:^4.45.5":
   version: 4.45.6
   resolution: "@stencil/core@npm:4.45.6"
   dependencies:
@@ -6908,7 +6876,7 @@ __metadata:
     "@angular/service-worker": "npm:^21.2.27"
     "@capacitor/cli": "npm:2.4.4"
     "@capacitor/core": "npm:2.4.4"
-    "@ionic/angular": "npm:8"
+    "@ionic/angular": "npm:^9.0.0"
     "@ionic/angular-toolkit": "npm:11"
     "@ionic/storage-angular": "npm:^4.0.0"
     "@ngx-translate/core": "npm:^18.1.0"
