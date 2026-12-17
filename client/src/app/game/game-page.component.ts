@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core'
+import { Component, HostListener, inject } from '@angular/core'
 import { GameService } from './game.service'
 import { Opponent } from '../models/opponent'
 import { Card, Suit } from '../models/card'
@@ -60,6 +60,18 @@ import { GameButtonComponent } from './components/game-button/game-button.compon
   ]
 })
 export class GamePageComponent implements ComponentCanDeactivate {
+  private chatService = inject(ChatService)
+  private gamePromptsService = inject(GamePromptsService)
+  private gameService = inject(GameService)
+  private onTurnTitleService = inject(OnTurnTitleService)
+  private menuController = inject(MenuController)
+  private menuService = inject(MenuService)
+  private platform = inject(Platform)
+  private route = inject(ActivatedRoute)
+  private settingsService = inject(SettingsService)
+  private tableService = inject(TableService)
+  private translateService = inject(TranslateService)
+
   tableId = 'main'
   playerName?: string
   participating = false
@@ -86,21 +98,6 @@ export class GamePageComponent implements ComponentCanDeactivate {
   private error = false
 
   private subscriptions: Subscription[] = []
-
-  constructor(
-    private chatService: ChatService,
-    private gamePromptsService: GamePromptsService,
-    private gameService: GameService,
-    private onTurnTitleService: OnTurnTitleService,
-    private menuController: MenuController,
-    private menuService: MenuService,
-    private platform: Platform,
-    private route: ActivatedRoute,
-    private settingsService: SettingsService,
-    private tableService: TableService,
-    private translateService: TranslateService,
-  ) {
-  }
 
   ionViewWillEnter(): void {
     const id = this.route.snapshot.paramMap.get('tableId')

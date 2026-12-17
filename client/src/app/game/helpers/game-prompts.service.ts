@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { inject, Injectable } from '@angular/core'
 import { SettingsService } from '../../settings/settings.service'
 import { TranslateService } from '@ngx-translate/core'
 import { forkJoin, lastValueFrom } from 'rxjs'
@@ -10,9 +10,11 @@ import { AlertController } from '@ionic/angular/standalone'
   providedIn: 'root',
 })
 export class GamePromptsService {
+  private alertController = inject(AlertController)
+  private domService = inject(DomService)
+  private settingsService = inject(SettingsService)
+  private translateService = inject(TranslateService)
 
-  constructor(private alertController: AlertController, private domService: DomService, private settingsService: SettingsService, private translateService: TranslateService) {
-  }
 
   async handleWin(): Promise<void> {
     if (await this.settingsService.getPopUps()) {
@@ -24,7 +26,7 @@ export class GamePromptsService {
 
       const alert = await this.alertController.create({
         header,
-        message: `${message} 🎉`,
+        message: `${ message } 🎉`,
         buttons: [buttonText],
       })
       await alert.present()
@@ -50,7 +52,7 @@ export class GamePromptsService {
 
       const alert = await this.alertController.create({
         header,
-        message: `${message} 👎`,
+        message: `${ message } 👎`,
         buttons: [buttonText],
       })
       await alert.present()

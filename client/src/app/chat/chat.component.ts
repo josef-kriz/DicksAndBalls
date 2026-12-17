@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core'
+import { Component, inject, OnInit, ViewChild } from '@angular/core'
 import { ChatService, Message } from './chat.service'
 import { TableService } from '../services/table.service'
 import { SettingsService } from '../settings/settings.service'
@@ -44,20 +44,17 @@ import { AsyncPipe } from '@angular/common'
   ]
 })
 export class ChatComponent implements OnInit {
+  private chatService = inject(ChatService)
+  private menuController = inject(MenuController)
+  private settingsService = inject(SettingsService)
+  private tableService = inject(TableService)
+
   @ViewChild('chatContent') private readonly chatContent?: HTMLIonContentElement
   messages: Message[] = []
   message = ''
   unread = 0
 
   currentTable$ = this.tableService.currentTable$
-
-  constructor(
-    private chatService: ChatService,
-    private menuController: MenuController,
-    private settingsService: SettingsService,
-    private tableService: TableService,
-  ) {
-  }
 
   ngOnInit(): void {
     this.chatService.getMessages().subscribe(this.handleMessage)

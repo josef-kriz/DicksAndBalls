@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core'
+import { inject, Injectable } from '@angular/core'
 import { MainSocket } from '../sockets/main.socket'
-import { Observable, BehaviorSubject, forkJoin, lastValueFrom } from 'rxjs'
+import { BehaviorSubject, forkJoin, lastValueFrom, Observable } from 'rxjs'
 import { JoinTableMessage, TableInfo, TableUpdateMessage } from '../models/message'
 import { ChatService } from '../chat/chat.service'
 import { Router } from '@angular/router'
@@ -20,20 +20,20 @@ const DEFAULT_TABLE: TableInfo = {
   providedIn: 'root',
 })
 export class TableService {
+  private alertController = inject(AlertController)
+  private chatService = inject(ChatService)
+  private loadingController = inject(LoadingController)
+  private menuController = inject(MenuController)
+  private router = inject(Router)
+  private socket = inject(MainSocket)
+  private translateService = inject(TranslateService)
+
   currentTable$ = new BehaviorSubject<TableInfo>(DEFAULT_TABLE)
 
   private reconnecting = false
   private tables: TableInfo[] = []
 
-  constructor(
-    private alertController: AlertController,
-    private chatService: ChatService,
-    private loadingController: LoadingController,
-    private menuController: MenuController,
-    private router: Router,
-    private socket: MainSocket,
-    private translateService: TranslateService,
-  ) {
+  constructor() {
     this.socket.on('disconnect', async () => {
       await this.showConnectionError()
     })
@@ -79,7 +79,9 @@ export class TableService {
 
   async addTable(): Promise<void> {
     const tableName = await this.askForTableName()
-    if (!tableName) { return }
+    if (!tableName) {
+      return
+    }
     const message: AddTableMessage = {
       type: 'add_table',
       name: tableName,

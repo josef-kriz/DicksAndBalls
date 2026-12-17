@@ -4,19 +4,18 @@ import {
   createComponent,
   EmbeddedViewRef,
   EnvironmentInjector,
+  inject,
   Injectable,
-  Type,
+  Type
 } from '@angular/core'
 
 @Injectable({
   providedIn: 'root'
 })
 export class DomService {
-  constructor(
-    private appRef: ApplicationRef,
-    private environmentInjector: EnvironmentInjector,
-  ) {
-  }
+  private appRef = inject(ApplicationRef)
+  private environmentInjector = inject(EnvironmentInjector)
+
 
   appendComponentToBody<T>(component: Type<T>, timeout = 5000): ComponentRef<T> {
     const componentRef = createComponent(component, {

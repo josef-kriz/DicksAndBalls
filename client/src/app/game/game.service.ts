@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core'
 import { ClientMessage, ServerMessage } from '../models/message'
 import { Observable } from 'rxjs'
 import { MainSocket } from '../sockets/main.socket'
@@ -7,7 +7,8 @@ import { MainSocket } from '../sockets/main.socket'
   providedIn: 'root'
 })
 export class GameService {
-  constructor(private socket: MainSocket) { }
+  private socket = inject(MainSocket)
+
 
   getMessages(): Observable<ServerMessage> {
     return this.socket.fromEvent<ServerMessage>('server_event')

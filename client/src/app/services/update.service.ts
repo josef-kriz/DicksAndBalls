@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core'
+import { inject, Injectable } from '@angular/core'
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker'
 import { AlertController } from '@ionic/angular'
 import { TranslateService } from '@ngx-translate/core'
@@ -8,9 +8,15 @@ import { filter, forkJoin, lastValueFrom, Subject } from 'rxjs'
   providedIn: 'root',
 })
 export class UpdateService {
+  private alertController = inject(AlertController)
+  private translateService = inject(TranslateService)
+  private updates = inject(SwUpdate)
+
   updateAvailable$ = new Subject<boolean>()
 
-  constructor(private alertController: AlertController, private translateService: TranslateService, private updates: SwUpdate) {
+  constructor() {
+    const updates = this.updates
+
     if (updates.isEnabled) {
       updates.versionUpdates
         .pipe(
@@ -18,8 +24,8 @@ export class UpdateService {
         ).subscribe(async (event) => {
 
         if (event.currentVersion.hash !== event.latestVersion.hash) {
-          this.updateAvailable$.next(true);
-          await this.showUpdateAlert();
+          this.updateAvailable$.next(true)
+          await this.showUpdateAlert()
         }
       })
     }

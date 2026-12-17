@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core'
 import { TranslateService } from '@ngx-translate/core'
 import { Title } from '@angular/platform-browser'
 
@@ -6,18 +6,19 @@ import { Title } from '@angular/platform-browser'
   providedIn: 'root'
 })
 export class OnTurnTitleService {
+  private titleService = inject(Title)
+  private translateService = inject(TranslateService)
+
   // memorize to prevent errors when changing languages
   private onTurnTextPresent = false
   private onTurnTextLength = 0
 
-  constructor(private titleService: Title, private translateService: TranslateService) { }
-
   async addText(): Promise<void> {
-    const onTurnText = `*${await this.translateService.get('Game.on_turn').toPromise()}*`
+    const onTurnText = `*${ await this.translateService.get('Game.on_turn').toPromise() }*`
     this.onTurnTextPresent = true
     this.onTurnTextLength = onTurnText.length
 
-    this.titleService.setTitle(`${onTurnText} ${this.titleService.getTitle()}`)
+    this.titleService.setTitle(`${ onTurnText } ${ this.titleService.getTitle() }`)
   }
 
   removeText(): void {

@@ -1,4 +1,4 @@
-import { enableProdMode, importProvidersFrom, isDevMode } from '@angular/core'
+import { enableProdMode, importProvidersFrom, isDevMode, provideZoneChangeDetection } from '@angular/core'
 import { environment } from './environments/environment'
 import { AppComponent } from './app/app.component'
 import { bootstrapApplication } from '@angular/platform-browser'
@@ -12,8 +12,28 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader'
 import { provideTranslateService } from '@ngx-translate/core'
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
-import { addIcons } from 'ionicons';
-import { addSharp, chevronBackSharp, helpCircleOutline, informationCircleOutline, settingsSharp, close, send, menu, personAdd, chatbubblesSharp, addOutline, helpCircleSharp, alertCircleOutline, alertCircleSharp, informationCircleSharp, chevronBackOutline, person, arrowRedoSharp, shuffle } from 'ionicons/icons';
+import { addIcons } from 'ionicons'
+import {
+  addOutline,
+  addSharp,
+  alertCircleOutline,
+  alertCircleSharp,
+  arrowRedoSharp,
+  chatbubblesSharp,
+  chevronBackOutline,
+  chevronBackSharp,
+  close,
+  helpCircleOutline,
+  helpCircleSharp,
+  informationCircleOutline,
+  informationCircleSharp,
+  menu,
+  person,
+  personAdd,
+  send,
+  settingsSharp,
+  shuffle
+} from 'ionicons/icons'
 
 if (environment.production) {
   enableProdMode()
@@ -21,7 +41,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
-    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    provideZoneChangeDetection(), { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular(),
     provideRouter(routes, withPreloading(PreloadAllModules)),
     provideServiceWorker('ngsw-worker.js', {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import { SettingsService } from './settings.service'
 import { Language } from '../models/language'
 import { TranslatePipe, TranslateService } from '@ngx-translate/core'
@@ -44,15 +44,15 @@ import { AsyncPipe } from '@angular/common'
   ]
 })
 export class SettingsComponent {
+  private onTurnTitleService = inject(OnTurnTitleService)
+  private modalController = inject(ModalController)
+  private settingsService = inject(SettingsService)
+  private translateService = inject(TranslateService)
+
   cardBacks = ['1', '2', '3', '4', '5', '6']
   availableLanguages: Language[]
 
-  constructor(
-    private onTurnTitleService: OnTurnTitleService,
-    private modalController: ModalController,
-    private settingsService: SettingsService,
-    private translateService: TranslateService,
-  ) {
+  constructor() {
     this.availableLanguages = this.settingsService.getAvailableLanguages()
   }
 

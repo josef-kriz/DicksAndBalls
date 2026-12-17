@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core'
 import { Suit } from '../../../../models/card'
 import { IonButton, IonCol, IonGrid, IonRow, IonText, ModalController } from '@ionic/angular/standalone'
 import { TranslatePipe } from '@ngx-translate/core'
@@ -17,7 +17,7 @@ import { TranslatePipe } from '@ngx-translate/core'
   ]
 })
 export class SelectSuitComponent {
-  constructor(private modalController: ModalController) {}
+  private modalController = inject(ModalController)
 
   async selectSuit(suit: Suit): Promise<void> {
     await this.modalController.dismiss(suit, 'submit')

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core'
 import { Storage } from '@ionic/storage-angular'
 import { Subject } from 'rxjs'
 import { Language } from '../models/language'
@@ -7,10 +7,10 @@ import { Language } from '../models/language'
   providedIn: 'root'
 })
 export class SettingsService {
+  private storage = inject(Storage)
+
   private cardBackSubject = new Subject<string>()
   private cardTypeSubject = new Subject<string>()
-
-  constructor(private storage: Storage) { }
 
   async setPlayerName(name: string): Promise<void> {
     await this.storage.create()

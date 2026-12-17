@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core'
+import { Component, inject, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core'
 import { Card, getCardsAssetNumber, Suit } from '../../../../models/card'
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 import { SettingsService } from '../../../../settings/settings.service'
@@ -20,9 +20,12 @@ import { TranslatePipe } from '@ngx-translate/core'
   ],
   imports: [
     TranslatePipe
-]
+  ]
 })
 export class DeckCardComponent implements OnInit, OnChanges {
+  private sanitizer = inject(DomSanitizer)
+  private settingsService = inject(SettingsService)
+
   @Input() card?: Card
   @Input() noTransform?: boolean
   @Input() colorChangedTo?: Suit
@@ -31,10 +34,7 @@ export class DeckCardComponent implements OnInit, OnChanges {
   cardType = 'single-headed'
   cardBackground?: SafeStyle
 
-  constructor(
-    private sanitizer: DomSanitizer,
-    private settingsService: SettingsService,
-  ) {
+  constructor() {
     this.settingsService.getCardType().subscribe(type => {
       this.cardType = type
       if (this.card) this.cardBackground = this.getCardUrl(this.card)
@@ -55,7 +55,7 @@ export class DeckCardComponent implements OnInit, OnChanges {
   }
 
   getCardUrl(card: Card): SafeStyle {
-    return this.sanitizer.bypassSecurityTrustStyle(`url("assets/cards/${this.cardType}/${getCardsAssetNumber(card)}.png")`)
+    return this.sanitizer.bypassSecurityTrustStyle(`url("assets/cards/${ this.cardType }/${ getCardsAssetNumber(card) }.png")`)
   }
 
   /**
@@ -87,8 +87,8 @@ export class DeckCardComponent implements OnInit, OnChanges {
       return Math.floor(random * 1.8) // flattens the curve
     }
 
-    return `translateX(${getRandomArbitrary(-16, 40)}px) \
-            translateY(${getRandomArbitrary(-24, 24)}px) \
-            rotate(${getRandomArbitrary(-180, 180)}deg)`
+    return `translateX(${ getRandomArbitrary(-16, 40) }px) \
+            translateY(${ getRandomArbitrary(-24, 24) }px) \
+            rotate(${ getRandomArbitrary(-180, 180) }deg)`
   }
 }

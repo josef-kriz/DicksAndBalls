@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core'
+import { Component, inject, Input, OnInit } from '@angular/core'
 import { Opponent } from '../../../models/opponent'
 import { SettingsService } from '../../../settings/settings.service'
 import { animate, animateChild, query, stagger, style, transition, trigger } from '@angular/animations'
@@ -32,9 +32,11 @@ import { TranslatePipe } from '@ngx-translate/core'
     IonIcon,
     IonBadge,
     TranslatePipe
-]
+  ]
 })
 export class PlayersComponent implements OnInit {
+  private settingsService = inject(SettingsService)
+
   @Input() players?: Opponent[]
   @Input() gameActive?: boolean
   @Input() playerOnTurn?: string
@@ -42,8 +44,6 @@ export class PlayersComponent implements OnInit {
   @Input() participating?: boolean
 
   cardBack = '1'
-
-  constructor(private settingsService: SettingsService) { }
 
   ngOnInit(): void {
     this.settingsService.getCardBack().subscribe(back => this.cardBack = back)

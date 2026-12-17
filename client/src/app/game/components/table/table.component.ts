@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
+import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
 import { Card, Suit } from '../../../models/card'
 import { Draw, PlayerAction, SkippingTurn } from '../../../models/player-action'
 import { ChangeGameStateMessage, PlayersTurnMessage } from '../../../models/message'
@@ -27,6 +27,9 @@ import { CardsComponent } from './cards/cards.component'
   ]
 })
 export class TableComponent implements OnChanges {
+  private gameService = inject(GameService)
+  private settingsService = inject(SettingsService)
+
   @Input() gameActive?: boolean
   @Input() playerName?: string
   @Input() participating?: boolean
@@ -45,12 +48,6 @@ export class TableComponent implements OnChanges {
   reversedDeck?: Card[]
   cardBack = this.settingsService.getCardBack()
   canShuffle = false
-
-  constructor(
-    private gameService: GameService,
-    private settingsService: SettingsService,
-  ) {
-  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.deckTop?.currentValue) this.reversedDeck = [...changes.deckTop.currentValue].reverse()

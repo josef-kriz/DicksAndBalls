@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
+import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
 import { Card, getCardsAssetNumber, Suit } from '../../../../models/card'
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 import { GameService } from '../../../game.service'
@@ -10,7 +10,15 @@ import { focusOnAlertInput } from '../../../../util/helpers'
 import { TranslatePipe, TranslateService } from '@ngx-translate/core'
 import { forkJoin, lastValueFrom, of } from 'rxjs'
 import { animate, animateChild, query, stagger, style, transition, trigger } from '@angular/animations'
-import { AlertController, IonButton, IonCol, IonGrid, IonIcon, IonRow, ModalController } from '@ionic/angular/standalone'
+import {
+  AlertController,
+  IonButton,
+  IonCol,
+  IonGrid,
+  IonIcon,
+  IonRow,
+  ModalController
+} from '@ionic/angular/standalone'
 
 interface CardWithBackground extends Card {
   background: SafeStyle
@@ -45,9 +53,16 @@ interface CardWithBackground extends Card {
     IonButton,
     IonIcon,
     TranslatePipe
-]
+  ]
 })
 export class CardsComponent implements OnChanges {
+  private alertController = inject(AlertController)
+  private gameService = inject(GameService)
+  private modalController = inject(ModalController)
+  private sanitizer = inject(DomSanitizer)
+  private settingsService = inject(SettingsService)
+  private translateService = inject(TranslateService)
+
   @Input() participating?: boolean
   @Input() gameActive?: boolean
   @Input() cards?: Card[]
@@ -64,14 +79,7 @@ export class CardsComponent implements OnChanges {
   showCards = false
   cardsWithBackgrounds?: CardWithBackground[]
 
-  constructor(
-    private alertController: AlertController,
-    private gameService: GameService,
-    private modalController: ModalController,
-    private sanitizer: DomSanitizer,
-    private settingsService: SettingsService,
-    private translateService: TranslateService,
-  ) {
+  constructor() {
     this.settingsService.getCardType().subscribe(type => {
       this.cardType = type
       this.cardsWithBackgrounds = this.cards?.map((card: Card) => ({
@@ -133,7 +141,7 @@ export class CardsComponent implements OnChanges {
   }
 
   trackByCard(_: number, card: CardWithBackground): string {
-    return `${card.suit}${card.value}`
+    return `${ card.suit }${ card.value }`
   }
 
   async playCard(card: Card): Promise<void> {
@@ -167,7 +175,7 @@ export class CardsComponent implements OnChanges {
   }
 
   private getCardUrl(card: Card): SafeStyle {
-    return this.sanitizer.bypassSecurityTrustStyle(`url("assets/cards/${this.cardType}/${getCardsAssetNumber(card)}.png")`)
+    return this.sanitizer.bypassSecurityTrustStyle(`url("assets/cards/${ this.cardType }/${ getCardsAssetNumber(card) }.png")`)
   }
 
   private async askForName(): Promise<string> {

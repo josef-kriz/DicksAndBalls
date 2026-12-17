@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
+import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core'
 import { GameService } from '../../game.service'
 import { ChangeGameStateMessage, RemovePlayerMessage } from '../../../models/message'
 import { IonButton } from '@ionic/angular/standalone'
@@ -14,6 +14,8 @@ import { TranslatePipe } from '@ngx-translate/core'
   ]
 })
 export class GameButtonComponent implements OnChanges {
+  private gameService = inject(GameService)
+
   @Input() tableId?: string
   @Input() gameActive?: boolean
   @Input() isWinner?: boolean
@@ -21,11 +23,6 @@ export class GameButtonComponent implements OnChanges {
   @Output() playerName: EventEmitter<undefined> = new EventEmitter()
 
   canEndGame = true
-
-  constructor(
-    private gameService: GameService,
-  ) {
-  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.gameActive || changes.isWinner || changes.cardsCount) {

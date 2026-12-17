@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core'
 import { IonButton, IonContent, IonIcon, ModalController } from '@ionic/angular/standalone'
 import { TranslatePipe } from '@ngx-translate/core'
 
@@ -14,8 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core'
   ]
 })
 export class RulesComponent {
-
-  constructor(private modalController: ModalController) { }
+  private modalController = inject(ModalController)
 
   async closeModal(): Promise<void> {
     await this.modalController.dismiss()

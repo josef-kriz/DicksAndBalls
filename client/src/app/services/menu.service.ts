@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core'
 import { ReplaySubject } from 'rxjs'
 import { MenuController } from '@ionic/angular/standalone'
 
@@ -6,9 +6,9 @@ import { MenuController } from '@ionic/angular/standalone'
   providedIn: 'root'
 })
 export class MenuService {
-  menuEnabled$ = new ReplaySubject<boolean>(1)
+  private menuController = inject(MenuController)
 
-  constructor(private menuController: MenuController) { }
+  menuEnabled$ = new ReplaySubject<boolean>(1)
 
   async showMenu(): Promise<void> {
     if (!await this.menuController.isEnabled('main-menu')) {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core'
+import { Component, inject, OnDestroy, OnInit } from '@angular/core'
 
 import { AboutComponent } from './about/about.component'
 import { RulesComponent } from './rules/rules.component'
@@ -66,23 +66,23 @@ import { AsyncPipe } from '@angular/common'
   ]
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private menuController = inject(MenuController)
+  private menuService = inject(MenuService)
+  private modalController = inject(ModalController)
+  private platform = inject(Platform)
+  private router = inject(Router)
+  private settingsService = inject(SettingsService)
+  private tableService = inject(TableService)
+  private translateService = inject(TranslateService)
+  private updateService = inject(UpdateService)
+
   selectedIndex = 0
   tables?: TableInfo[]
 
   isMenuEnabled$ = this.menuService.menuEnabled$
   updateAvailable$ = this.updateService.updateAvailable$
 
-  constructor(
-    private menuController: MenuController,
-    private menuService: MenuService,
-    private modalController: ModalController,
-    private platform: Platform,
-    private router: Router,
-    private settingsService: SettingsService,
-    private tableService: TableService,
-    private translateService: TranslateService,
-    private updateService: UpdateService,
-  ) {
+  constructor() {
     this.initializeApp().finally()
   }
 
